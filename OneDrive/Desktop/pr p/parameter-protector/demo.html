@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Hub | Parameter Protector</title>
+  <meta
+    name="description"
+    content="Launch interactive algorithm demos for graph traversal and string matching in Parameter Protector."
+  />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="Parameter Protector home">
+        <svg class="brand-shield" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 4 5v6c0 5 3.2 9.5 8 11 4.8-1.5 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="m8.5 12 2.2 2.2L15.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-main">PARAMETER</span>
+          <span class="brand-accent">PROTECTOR</span>
+        </span>
+      </a>
+
+      <ul class="nav-center" role="menubar">
+        <li class="nav-group" role="none">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            Algorithms <span class="chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="mega-panel" role="menu">
+            <a href="graph-algorithms.html" role="menuitem">Graph Algorithms</a>
+            <a href="string-algorithms.html" role="menuitem">String Algorithms</a>
+            <a href="algorithms.html" role="menuitem">All Algorithms A-Z</a>
+          </div>
+        </li>
+        <li class="nav-group" role="none">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            Visualize <span class="chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="mega-panel" role="menu">
+            <a href="visualizer.html" role="menuitem">Interactive Visualizer Lab</a>
+            <a href="playground.html" role="menuitem">Algorithm Playground</a>
+            <a href="benchmark.html" role="menuitem">Benchmark Results</a>
+          </div>
+        </li>
+        <li class="nav-group" role="none">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            Project <span class="chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="mega-panel" role="menu">
+            <a href="about.html" role="menuitem">About the Project</a>
+            <a href="team.html" role="menuitem">Team</a>
+            <a href="timeline.html" role="menuitem">Development Timeline</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="icon-btn" type="button" data-search-open aria-label="Open search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-4.2-4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark or light theme">
+          <span data-theme-icon aria-hidden="true">🌙</span>
+        </button>
+        <button class="icon-btn bell-btn" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18H5l1.8-2.2V11a5.2 5.2 0 0 1 10.4 0v4.8L19 18h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 18a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="notify-dot" aria-hidden="true"></span>
+        </button>
+        <button class="hamburger" type="button" data-mobile-toggle aria-expanded="false" aria-label="Open mobile navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="search-overlay" id="searchOverlay" hidden>
+    <button class="overlay-close" type="button" data-search-close aria-label="Close search">×</button>
+    <div class="search-shell">
+      <p class="search-kicker">Quick Search</p>
+      <h2>Jump to an algorithm section</h2>
+      <label class="search-field">
+        <span class="sr-only">Search query</span>
+        <input type="search" placeholder="Try: bfs, kmp, benchmark" />
+      </label>
+      <div class="search-links">
+        <a href="visualizer.html">Visualizer Lab</a>
+        <a href="playground.html">Playground</a>
+        <a href="benchmark.html">Benchmark</a>
+        <a href="docs.html">Documentation</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="mobile-menu-inner container">
+      <div class="mobile-menu-head">
+        <strong>Navigation</strong>
+        <button type="button" data-mobile-close aria-label="Close mobile menu">×</button>
+      </div>
+      <div class="mobile-menu-grid">
+        <section class="mobile-group" style="--stagger: 0">
+          <h3>Algorithms</h3>
+          <a href="graph-algorithms.html">Graph Algorithms</a>
+          <a href="string-algorithms.html">String Algorithms</a>
+          <a href="algorithms.html">All Algorithms A-Z</a>
+        </section>
+        <section class="mobile-group" style="--stagger: 1">
+          <h3>Demo</h3>
+          <a href="visualizer.html">Visualizer Lab</a>
+          <a href="playground.html">Algorithm Playground</a>
+          <a href="benchmark.html">Benchmark Results</a>
+        </section>
+        <section class="mobile-group" style="--stagger: 2">
+          <h3>Project</h3>
+          <a href="about.html">About</a>
+          <a href="team.html">Team</a>
+          <a href="timeline.html">Timeline</a>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label">// DEMO HUB</p>
+          <h1 class="section-title">Interactive Algorithm Demos</h1>
+        </div>
+        <p>
+          Use the modules below to run graph traversal and string matching demos.
+          Each module includes controls for speed, step execution, and input customization.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr));">
+        <article class="glass-card" style="padding:1rem;display:grid;gap:0.7rem;">
+          <h2 style="margin:0;">Visualizer Lab</h2>
+          <p>Canvas-driven animations for BFS, DFS, Dijkstra, KMP, Rabin-Karp, and more.</p>
+          <a class="btn btn-primary" href="visualizer.html">Open Visualizer</a>
+        </article>
+        <article class="glass-card" style="padding:1rem;display:grid;gap:0.7rem;">
+          <h2 style="margin:0;">Algorithm Playground</h2>
+          <p>Try custom parameters, compare states, and inspect execution details quickly.</p>
+          <a class="btn btn-primary" href="playground.html">Open Playground</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr));">
+        <article class="glass-card" style="padding:0.9rem;">
+          <h3 style="margin:0 0 0.4rem;">Algorithms</h3>
+          <p style="margin:0;">Browse algorithm summaries and complexity cards.</p>
+          <a class="text-link" href="algorithms.html">Go to Algorithms</a>
+        </article>
+        <article class="glass-card" style="padding:0.9rem;">
+          <h3 style="margin:0 0 0.4rem;">Team</h3>
+          <p style="margin:0;">See contributor roles and project ownership.</p>
+          <a class="text-link" href="team.html">Go to Team</a>
+        </article>
+        <article class="glass-card" style="padding:0.9rem;">
+          <h3 style="margin:0 0 0.4rem;">About</h3>
+          <p style="margin:0;">Understand project goals and architecture direction.</p>
+          <a class="text-link" href="about.html">Go to About</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content container">
+      <p>&copy; 2026 Parameter Protector. Demo navigation hub.</p>
+    </div>
+  </footer>
+
+  <script src="js/core/main.js"></script>
+</body>
+</html>

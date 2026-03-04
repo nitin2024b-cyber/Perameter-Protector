@@ -1,0 +1,431 @@
+.research-page {
+  background:
+    radial-gradient(circle at 7% 6%, rgba(34, 211, 238, 0.08), transparent 34%),
+    radial-gradient(circle at 92% 18%, rgba(16, 185, 129, 0.08), transparent 34%),
+    var(--bg-base);
+}
+
+#foundations,
+#proofs,
+#papers,
+#history {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.research-hero {
+  position: relative;
+  min-height: 30vh;
+  border-bottom: 1px solid var(--border-soft);
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+}
+
+.research-hero-grid,
+.research-hero-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.research-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85), transparent 84%);
+}
+
+.research-hero-glow {
+  background:
+    radial-gradient(circle at 24% 35%, rgba(34, 211, 238, 0.18), transparent 38%),
+    radial-gradient(circle at 76% 24%, rgba(20, 184, 166, 0.2), transparent 42%),
+    linear-gradient(180deg, rgba(3, 7, 18, 0.2), rgba(3, 7, 18, 0.84));
+}
+
+.research-hero-content {
+  position: relative;
+  z-index: 1;
+  padding-block: calc(var(--header-height) + 1.7rem) 2rem;
+}
+
+.research-hero-content h1 {
+  margin: 0;
+  line-height: 0.95;
+  font-size: clamp(2.4rem, 8vw, 5.6rem);
+}
+
+.research-hero-content p:last-child {
+  margin-top: 0.8rem;
+  max-width: 680px;
+  font-size: 1rem;
+  color: #b7d2f1;
+}
+
+.section-head {
+  margin-bottom: 1.4rem;
+}
+
+.theory-grid {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.theory-card {
+  overflow: hidden;
+}
+
+.theory-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  padding: 1.1rem 1.2rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  transition: background-color 0.22s ease;
+}
+
+.theory-toggle:hover,
+.theory-toggle:focus-visible,
+.theory-card.open .theory-toggle {
+  background: rgba(34, 211, 238, 0.08);
+}
+
+.toggle-mark {
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  color: var(--cyan);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.theory-card.open .toggle-mark {
+  transform: rotate(45deg);
+  background: rgba(34, 211, 238, 0.18);
+}
+
+.theory-body {
+  height: 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  transition: height 0.26s ease;
+}
+
+.theory-body > p {
+  margin: 0;
+  padding-inline: 1.2rem;
+  font-size: 0.84rem;
+  color: #bfd2ef;
+}
+
+.theory-body > p:first-child {
+  padding-top: 1rem;
+}
+
+.theory-body > p + p {
+  margin-top: 0.72rem;
+}
+
+.theory-body > p:last-child {
+  padding-bottom: 1.2rem;
+}
+
+.proof-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.proof-card {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background:
+    linear-gradient(160deg, rgba(17, 24, 39, 0.98), rgba(2, 6, 23, 0.95));
+  padding: 1rem;
+  box-shadow: 0 14px 26px rgba(2, 6, 23, 0.4);
+}
+
+.proof-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(120deg, rgba(34, 211, 238, 0.18), rgba(52, 211, 153, 0.04) 46%, transparent 78%);
+  pointer-events: none;
+}
+
+.proof-card h3,
+.proof-card p,
+.proof-card ol {
+  position: relative;
+  z-index: 1;
+}
+
+.proof-card h3 {
+  margin: 0 0 0.65rem;
+  color: #f0f9ff;
+  font-size: 0.98rem;
+}
+
+.proof-theorem {
+  margin: 0 0 0.85rem;
+  padding: 0.64rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(34, 211, 238, 0.26);
+  background: rgba(34, 211, 238, 0.08);
+  color: #d7f5ff;
+  font-size: 0.78rem;
+}
+
+.proof-theorem code {
+  color: #b7f8ff;
+}
+
+.proof-steps {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.48rem;
+}
+
+.proof-steps li {
+  font-size: 0.76rem;
+  color: #d3def3;
+}
+
+.proof-steps code {
+  color: #8eeafe;
+}
+
+.qed {
+  margin-top: 0.72rem;
+  text-align: right;
+  color: #67e8f9;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-family: var(--font-display);
+}
+
+.qed span {
+  display: inline-block;
+  margin-right: 0.2rem;
+  transform: translateY(1px);
+}
+
+.paper-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.paper-card {
+  padding: 1rem;
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+}
+
+.citation-meta {
+  font-size: 0.71rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #8eeafe;
+}
+
+.paper-card h3 {
+  margin: 0;
+  font-size: 1.06rem;
+  line-height: 1.25;
+}
+
+.citation-source {
+  color: #bed4ec;
+  font-size: 0.8rem;
+}
+
+.paper-card p {
+  font-size: 0.8rem;
+}
+
+.history-scroller {
+  position: relative;
+  overflow-x: auto;
+  padding: 0.2rem 0 0.75rem;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34, 211, 238, 0.5) transparent;
+}
+
+.history-scroller:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.history-scroller::-webkit-scrollbar {
+  height: 8px;
+}
+
+.history-scroller::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.42);
+  border-radius: 999px;
+}
+
+.history-scroller::-webkit-scrollbar-track {
+  background: rgba(148, 163, 184, 0.15);
+  border-radius: 999px;
+}
+
+.history-track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(250px, 1fr);
+  gap: 0.95rem;
+  min-width: max-content;
+  padding: 1.4rem 0.05rem 0.25rem;
+}
+
+.history-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2.15rem;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.44), rgba(52, 211, 153, 0.3));
+  z-index: 0;
+}
+
+.history-node {
+  position: relative;
+  z-index: 1;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: linear-gradient(165deg, rgba(13, 17, 23, 0.95), rgba(13, 17, 23, 0.74));
+  padding: 1.1rem 0.92rem 0.85rem;
+  box-shadow: 0 12px 24px rgba(2, 6, 23, 0.26);
+  scroll-snap-align: start;
+}
+
+.history-node::before {
+  content: "";
+  position: absolute;
+  left: 1.05rem;
+  top: -0.34rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.18);
+}
+
+.history-node .year {
+  margin: 0;
+  color: #67e8f9;
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  font-size: 1.05rem;
+}
+
+.history-node h3 {
+  margin: 0.35rem 0 0.25rem;
+  font-size: 0.92rem;
+}
+
+.history-node .inventor {
+  margin-bottom: 0.28rem;
+  font-size: 0.72rem;
+  color: #b8cfeb;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.history-node p {
+  font-size: 0.77rem;
+}
+
+html[data-theme="light"] .research-page {
+  background:
+    radial-gradient(circle at 6% 6%, rgba(6, 182, 212, 0.13), transparent 34%),
+    radial-gradient(circle at 94% 14%, rgba(20, 184, 166, 0.14), transparent 34%),
+    var(--bg-base);
+}
+
+html[data-theme="light"] .research-hero-glow {
+  background:
+    radial-gradient(circle at 24% 35%, rgba(34, 211, 238, 0.2), transparent 38%),
+    radial-gradient(circle at 76% 24%, rgba(16, 185, 129, 0.19), transparent 42%),
+    linear-gradient(180deg, rgba(238, 245, 255, 0.22), rgba(226, 238, 255, 0.92));
+}
+
+html[data-theme="light"] .research-hero-content p:last-child {
+  color: #1f3b5f;
+}
+
+html[data-theme="light"] .theory-body p {
+  color: #203a5b;
+}
+
+html[data-theme="light"] .proof-card {
+  background:
+    linear-gradient(160deg, rgba(13, 17, 23, 0.95), rgba(20, 29, 47, 0.96));
+}
+
+html[data-theme="light"] .citation-source,
+html[data-theme="light"] .history-node .inventor {
+  color: #2f4c72;
+}
+
+@media (max-width: 1100px) {
+  .proof-grid,
+  .paper-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .research-hero-content {
+    padding-block: calc(var(--header-height) + 1.4rem) 1.7rem;
+  }
+
+  .theory-toggle {
+    padding: 0.96rem 1rem;
+    font-size: 0.87rem;
+  }
+
+  .theory-body > p {
+    padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .research-hero {
+    min-height: 34vh;
+  }
+
+  .research-hero-content p:last-child {
+    font-size: 0.87rem;
+  }
+
+  .history-track {
+    grid-auto-columns: minmax(230px, 1fr);
+  }
+
+  .history-node {
+    padding: 0.95rem 0.8rem 0.8rem;
+  }
+}

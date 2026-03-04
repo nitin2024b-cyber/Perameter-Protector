@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research & Theory | Parameter Protector</title>
+  <meta
+    name="description"
+    content="Theoretical foundations, correctness proofs, references, and algorithm history for Parameter Protector."
+  />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/research.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="research-page">
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="Parameter Protector home">
+        <svg class="brand-shield" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 4 5v6c0 5 3.2 9.5 8 11 4.8-1.5 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+          <path d="m8.5 12 2.2 2.2L15.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-main">PARAMETER</span>
+          <span class="brand-accent">PROTECTOR</span>
+        </span>
+      </a>
+
+      <ul class="nav-center">
+        <li><a class="nav-trigger" href="#foundations">Foundations</a></li>
+        <li><a class="nav-trigger" href="#proofs">Proofs</a></li>
+        <li><a class="nav-trigger" href="#papers">Papers</a></li>
+        <li><a class="nav-trigger" href="#history">Timeline</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark or light theme">
+          <span data-theme-icon aria-hidden="true">&#9789;</span>
+        </button>
+        <a class="btn btn-demo-border" href="demo.html">Launch Demo</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="research-hero" aria-labelledby="researchTitle">
+      <div class="research-hero-grid" aria-hidden="true"></div>
+      <div class="research-hero-glow" aria-hidden="true"></div>
+      <div class="container research-hero-content">
+        <p class="section-label">// RESEARCH CORE</p>
+        <h1 id="researchTitle">RESEARCH &amp; THEORY</h1>
+        <p>The academic foundation behind Parameter Protector</p>
+      </div>
+    </section>
+
+    <section class="section" id="foundations">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-label">// SECTION 1</p>
+          <h2 class="section-title">THEORETICAL FOUNDATIONS</h2>
+        </header>
+
+        <div class="theory-grid">
+          <article class="theory-card glass-card">
+            <button class="theory-toggle" type="button" aria-expanded="false" aria-controls="theoryGraph" id="toggleGraph">
+              <span>Graph Theory Basics (Eulerian, Hamiltonian, Planarity)</span>
+              <span class="toggle-mark" aria-hidden="true">+</span>
+            </button>
+            <div class="theory-body" id="theoryGraph" role="region" aria-labelledby="toggleGraph" hidden>
+              <p>
+                Graph theory models systems as vertices and edges, enabling rigorous reasoning about routes, dependencies, and connectivity. Eulerian paths emphasize edge coverage and exist under degree parity rules: all even degrees for Eulerian circuits and exactly two odd-degree vertices for Eulerian paths in connected graphs.
+              </p>
+              <p>
+                Hamiltonian paths shift the focus to visiting every vertex exactly once. Unlike Eulerian constraints, no simple local degree condition guarantees Hamiltonicity, which is why Hamiltonian decision variants are significantly harder in general. This contrast is central for understanding feasible traversal guarantees versus combinatorial hardness.
+              </p>
+              <p>
+                Planarity asks whether a graph can be drawn without edge crossings. It affects readability, VLSI layout, map design, and geometric routing. Structural tools such as Euler's formula and forbidden-subgraph characterizations (K5, K3,3 subdivisions) provide actionable constraints when designing or analyzing graph instances.
+              </p>
+            </div>
+          </article>
+
+          <article class="theory-card glass-card">
+            <button class="theory-toggle" type="button" aria-expanded="false" aria-controls="theoryAutomata" id="toggleAutomata">
+              <span>Finite Automata &amp; String Matching</span>
+              <span class="toggle-mark" aria-hidden="true">+</span>
+            </button>
+            <div class="theory-body" id="theoryAutomata" role="region" aria-labelledby="toggleAutomata" hidden>
+              <p>
+                Finite automata encode recognition logic through states and transitions. In deterministic finite automata, each input symbol induces one deterministic state update, enabling linear-time scanning with bounded per-character work.
+              </p>
+              <p>
+                String matching algorithms use automata concepts to avoid restarting comparisons from scratch. KMP preprocesses border structure through its longest-prefix-suffix table; Aho-Corasick builds trie transitions and failure links for simultaneous multi-pattern search.
+              </p>
+              <p>
+                These automata-based strategies separate preprocessing from search. Once state transition structure is known, the text pass is predictable and scalable, making the approach ideal for logs, genomics, and streaming inspection workloads.
+              </p>
+            </div>
+          </article>
+
+          <article class="theory-card glass-card">
+            <button class="theory-toggle" type="button" aria-expanded="false" aria-controls="theoryDp" id="toggleDp">
+              <span>Dynamic Programming in Algorithms</span>
+              <span class="toggle-mark" aria-hidden="true">+</span>
+            </button>
+            <div class="theory-body" id="theoryDp" role="region" aria-labelledby="toggleDp" hidden>
+              <p>
+                Dynamic programming applies when a problem has optimal substructure and overlapping subproblems. Instead of recomputing equivalent branches, DP stores intermediate values so each state is solved once and reused many times.
+              </p>
+              <p>
+                Top-down memoization and bottom-up tabulation are two implementation styles with the same mathematical objective: represent recurrence relations as cached state transitions. This often reduces exponential recursions to polynomial-time procedures.
+              </p>
+              <p>
+                In algorithm engineering, DP principles also appear outside classical textbook DP labels. Prefix tables, relaxation matrices, and reusable preprocessing arrays are all manifestations of the same recurrence-and-cache paradigm.
+              </p>
+            </div>
+          </article>
+
+          <article class="theory-card glass-card">
+            <button class="theory-toggle" type="button" aria-expanded="false" aria-controls="theoryGreedy" id="toggleGreedy">
+              <span>Greedy Strategy (Dijkstra, Prim, Kruskal)</span>
+              <span class="toggle-mark" aria-hidden="true">+</span>
+            </button>
+            <div class="theory-body" id="theoryGreedy" role="region" aria-labelledby="toggleGreedy" hidden>
+              <p>
+                Greedy algorithms make irrevocable local choices intended to preserve global optimality. Their success depends on proof obligations such as cut properties, exchange arguments, and monotone invariants, not merely heuristic intuition.
+              </p>
+              <p>
+                Dijkstra chooses the currently minimum tentative distance and finalizes it; correctness requires non-negative edge weights. Prim grows a minimum spanning tree through lightest cut-respecting edges, while Kruskal sorts edges globally and adds only those that do not form cycles.
+              </p>
+              <p>
+                These algorithms show that greediness can be exact when the problem structure aligns with local-choice safety. Understanding those structural conditions is more important than memorizing the algorithm steps.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proofs">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-label">// SECTION 2</p>
+          <h2 class="section-title">MATHEMATICAL PROOFS</h2>
+        </header>
+
+        <div class="proof-grid">
+          <article class="proof-card">
+            <h3>BFS Correctness Proof</h3>
+            <p class="proof-theorem"><strong>Theorem:</strong> BFS computes shortest-path distance from source to every reachable vertex in an unweighted graph.</p>
+            <ol class="proof-steps">
+              <li>BFS starts from source <code>s</code> and visits vertices in nondecreasing layer depth.</li>
+              <li>All vertices at distance <code>k</code> are fully discovered before any vertex at distance <code>k + 1</code>.</li>
+              <li>The first time a vertex <code>v</code> is discovered, the recorded parent chain has exactly the minimum number of edges from <code>s</code> to <code>v</code>.</li>
+              <li>Therefore BFS parent edges form a shortest-path tree in edge-count metric.</li>
+            </ol>
+            <p class="qed"><span aria-hidden="true">&#8718;</span> QED</p>
+          </article>
+
+          <article class="proof-card">
+            <h3>KMP Failure Function Proof</h3>
+            <p class="proof-theorem"><strong>Theorem:</strong> For each index <code>i</code>, <code>lps[i]</code> equals the length of the longest proper prefix of <code>P[0..i]</code> that is also a suffix.</p>
+            <ol class="proof-steps">
+              <li>Maintain <code>len</code> as the best border length known for prefix ending at <code>i - 1</code>.</li>
+              <li>On character match, extend border by one and assign the new value to <code>lps[i]</code>.</li>
+              <li>On mismatch, reduce candidate border to <code>lps[len - 1]</code> until extension becomes valid or zero.</li>
+              <li>By induction on <code>i</code>, the computed value is always the maximal proper border.</li>
+            </ol>
+            <p class="qed"><span aria-hidden="true">&#8718;</span> QED</p>
+          </article>
+
+          <article class="proof-card">
+            <h3>Dijkstra Non-negative Weight Requirement</h3>
+            <p class="proof-theorem"><strong>Theorem:</strong> Dijkstra's greedy finalization step is correct iff all edge weights are non-negative.</p>
+            <ol class="proof-steps">
+              <li>Algorithm repeatedly extracts the vertex with minimum tentative distance.</li>
+              <li>With non-negative edges, any alternate path through unvisited vertices can only increase or preserve cost, never decrease a finalized key.</li>
+              <li>If a negative edge exists, a later path may reduce a previously finalized vertex, violating the invariant.</li>
+              <li>Hence correctness of greedy finalization requires non-negative weights.</li>
+            </ol>
+            <p class="qed"><span aria-hidden="true">&#8718;</span> QED</p>
+          </article>
+
+          <article class="proof-card">
+            <h3>KMP O(n) Linear Time Proof</h3>
+            <p class="proof-theorem"><strong>Theorem:</strong> KMP scans text in linear time, with total complexity <code>O(n + m)</code>.</p>
+            <ol class="proof-steps">
+              <li>Text index <code>i</code> never moves backward.</li>
+              <li>Pattern index <code>j</code> only falls through failure links, each representing prior progress.</li>
+              <li>Each comparison either advances <code>i</code> or decreases <code>j</code> to a strictly smaller border.</li>
+              <li>The combined number of advances and fallbacks is bounded by a linear function of <code>n + m</code>.</li>
+            </ol>
+            <p class="qed"><span aria-hidden="true">&#8718;</span> QED</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="papers">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-label">// SECTION 3</p>
+          <h2 class="section-title">RESEARCH PAPER REFERENCES</h2>
+        </header>
+
+        <div class="paper-grid">
+          <article class="paper-card glass-card">
+            <p class="citation-meta">Knuth, D. E.; Morris, J. H.; Pratt, V. R. (1977)</p>
+            <h3><em>Fast Pattern Matching in Strings</em></h3>
+            <p class="citation-source">SIAM Journal on Computing</p>
+            <p>Introduced the prefix-based failure transition method that guarantees deterministic linear-time search over text.</p>
+            <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/scholar?q=Fast+Pattern+Matching+in+Strings+Knuth+Morris+Pratt+1977">View Paper &nearr;</a>
+          </article>
+
+          <article class="paper-card glass-card">
+            <p class="citation-meta">Rabin, M. O.; Karp, R. M. (1987)</p>
+            <h3><em>Efficient Randomized Pattern-Matching Algorithms</em></h3>
+            <p class="citation-source">IBM Journal of Research and Development</p>
+            <p>Presented rolling-hash fingerprints for fast expected-time filtering with explicit collision verification.</p>
+            <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/scholar?q=Rabin+Karp+efficient+randomized+pattern+matching+algorithms+1987">View Paper &nearr;</a>
+          </article>
+
+          <article class="paper-card glass-card">
+            <p class="citation-meta">Aho, A. V.; Corasick, M. J. (1975)</p>
+            <h3><em>Efficient String Matching: An Aid to Bibliographic Search</em></h3>
+            <p class="citation-source">Communications of the ACM</p>
+            <p>Defined goto/failure/output automaton functions for simultaneous multi-pattern search in one scan.</p>
+            <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/scholar?q=Efficient+string+matching+an+aid+to+bibliographic+search+1975">View Paper &nearr;</a>
+          </article>
+
+          <article class="paper-card glass-card">
+            <p class="citation-meta">Dijkstra, E. W. (1959)</p>
+            <h3><em>A Note on Two Problems in Connexion with Graphs</em></h3>
+            <p class="citation-source">Numerische Mathematik</p>
+            <p>Established the non-negative shortest-path greedy invariant used across routing and path planning systems.</p>
+            <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/scholar?q=A+note+on+two+problems+in+connexion+with+graphs+1959">View Paper &nearr;</a>
+          </article>
+
+          <article class="paper-card glass-card">
+            <p class="citation-meta">Kruskal, J. B. (1956)</p>
+            <h3><em>On the Shortest Spanning Subtree of a Graph</em></h3>
+            <p class="citation-source">Proceedings of the American Mathematical Society</p>
+            <p>Formalized sorted-edge selection with cycle rejection to construct minimum spanning trees.</p>
+            <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/scholar?q=On+the+shortest+spanning+subtree+of+a+graph+Kruskal+1956">View Paper &nearr;</a>
+          </article>
+
+          <article class="paper-card glass-card">
+            <p class="citation-meta">Bellman, R. (1958); Ford, L. R. Jr.; Fulkerson, D. R. (1965)</p>
+            <h3><em>Shortest Paths with Negative Weights</em></h3>
+            <p class="citation-source">RAND / Network Flow Literature</p>
+            <p>Developed repeated edge relaxation for shortest paths with support for negative weights and cycle detection.</p>
+            <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/scholar?q=Bellman+Ford+shortest+path+negative+weights+1958+1965">View Paper &nearr;</a>
+          </article>
+
+          <article class="paper-card glass-card">
+            <p class="citation-meta">Boyer, R. S.; Moore, J. S. (1977)</p>
+            <h3><em>A Fast String Searching Algorithm</em></h3>
+            <p class="citation-source">Communications of the ACM</p>
+            <p>Introduced right-to-left scanning and shift heuristics that yield sub-linear average behavior.</p>
+            <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/scholar?q=A+fast+string+searching+algorithm+Boyer+Moore+1977">View Paper &nearr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="history">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-label">// SECTION 4</p>
+          <h2 class="section-title">ALGORITHM HISTORY TIMELINE</h2>
+        </header>
+
+        <div class="history-scroller">
+          <div class="history-track" id="historyTrack" aria-label="Algorithm invention timeline">
+            <article class="history-node">
+              <p class="year">1956</p>
+              <h3>Kruskal's MST</h3>
+              <p class="inventor">Joseph B. Kruskal</p>
+              <p>Introduced a greedy edge-ordering method with cycle checks for exact minimum spanning trees.</p>
+            </article>
+
+            <article class="history-node">
+              <p class="year">1958</p>
+              <h3>Bellman-Ford</h3>
+              <p class="inventor">Richard Bellman / Lester R. Ford</p>
+              <p>Established repeated relaxation to support shortest paths even when some edges are negative.</p>
+            </article>
+
+            <article class="history-node">
+              <p class="year">1959</p>
+              <h3>Dijkstra</h3>
+              <p class="inventor">Edsger W. Dijkstra</p>
+              <p>Showed greedy shortest-path finalization under non-negative edge costs.</p>
+            </article>
+
+            <article class="history-node">
+              <p class="year">1975</p>
+              <h3>Aho-Corasick</h3>
+              <p class="inventor">Alfred V. Aho / Margaret J. Corasick</p>
+              <p>Built finite-state multi-pattern search with trie transitions and failure links.</p>
+            </article>
+
+            <article class="history-node">
+              <p class="year">1977</p>
+              <h3>KMP &amp; Boyer-Moore</h3>
+              <p class="inventor">Knuth-Morris-Pratt / Boyer-Moore</p>
+              <p>Defined two canonical paradigms: border fallback and heuristic jump-based search.</p>
+            </article>
+
+            <article class="history-node">
+              <p class="year">1987</p>
+              <h3>Rabin-Karp</h3>
+              <p class="inventor">Michael O. Rabin / Richard M. Karp</p>
+              <p>Popularized rolling fingerprints for fast candidate filtering in string matching.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main container">
+      <section>
+        <a class="brand footer-brand" href="index.html">
+          <svg class="brand-shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.2 9.5 8 11 4.8-1.5 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>
+          <span class="brand-wordmark"><span class="brand-main">PARAMETER</span><span class="brand-accent">PROTECTOR</span></span>
+        </a>
+        <p>Algorithm defense framework for graph and string intelligence.</p>
+        <div class="social-links">
+          <a href="#" aria-label="GitHub">GitHub</a>
+          <a href="#" aria-label="LinkedIn">LinkedIn</a>
+          <a href="#" aria-label="Instagram">Instagram</a>
+        </div>
+      </section>
+
+      <section>
+        <h3>Pages</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="algorithms.html">Algorithms</a>
+        <a href="visualizer.html">Visualizer</a>
+        <a href="demo.html">Demo</a>
+      </section>
+
+      <section>
+        <h3>Algorithms</h3>
+        <a href="graph-algorithms.html">Graph Algorithms</a>
+        <a href="string-algorithms.html">String Algorithms</a>
+        <a href="complexity.html">Complexity</a>
+        <a href="benchmark.html">Benchmark</a>
+      </section>
+
+      <section>
+        <h3>Resources</h3>
+        <a href="docs.html">Documentation</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="research.html">Research</a>
+        <a href="case-studies.html">Case Studies</a>
+      </section>
+
+      <section>
+        <h3>Project Info</h3>
+        <a href="timeline.html">Timeline</a>
+        <a href="team.html">Team</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="contact.html">Contact</a>
+      </section>
+    </div>
+
+    <div class="footer-bottom container">
+      <p>&copy; 2025 Parameter Protector - DAA Course Project</p>
+      <p>Built with Graph Theory + String Matching</p>
+      <p>Made with &hearts; by Team</p>
+    </div>
+  </footer>
+
+  <script src="js/core/main.js"></script>
+  <script src="js/research.js"></script>
+</body>
+</html>

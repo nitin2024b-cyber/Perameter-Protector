@@ -1,0 +1,91 @@
+/* Theme toggle button treatments */
+
+[data-theme-toggle] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-theme-toggle]::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.2s ease;
+  background: linear-gradient(145deg, rgba(34, 211, 238, 0.24), rgba(124, 58, 237, 0.2));
+}
+
+[data-theme-toggle]:hover::before,
+[data-theme-toggle]:focus-visible::before {
+  opacity: 1;
+}
+
+[data-theme-icon] {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.05rem;
+  line-height: 1;
+  transition: transform 0.28s ease, filter 0.28s ease, opacity 0.28s ease;
+}
+
+html[data-theme="dark"] [data-theme-icon] {
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.45));
+}
+
+html[data-theme="light"] [data-theme-icon] {
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.38));
+  transform: rotate(-8deg) scale(1.05);
+}
+
+.theme-toggle {
+  position: relative;
+  width: 68px;
+  height: 34px;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.36rem;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.theme-toggle .toggle-thumb {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.35), rgba(34, 211, 238, 0.12));
+  transition: transform 0.28s ease, background 0.28s ease;
+  pointer-events: none;
+}
+
+html[data-theme="light"] .theme-toggle .toggle-thumb {
+  transform: translateX(34px);
+  background: linear-gradient(180deg, rgba(250, 204, 21, 0.45), rgba(250, 204, 21, 0.15));
+}
+
+.theme-toggle .label-moon,
+.theme-toggle .label-sun {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="dark"] .theme-toggle .label-moon,
+html[data-theme="light"] .theme-toggle .label-sun {
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme-icon],
+  .theme-toggle .toggle-thumb {
+    transition: none;
+  }
+}

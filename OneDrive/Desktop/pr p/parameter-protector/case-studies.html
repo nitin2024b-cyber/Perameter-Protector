@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real-World Applications | Parameter Protector</title>
+  <meta
+    name="description"
+    content="Detailed case studies showing where graph traversal and string matching algorithms power real-world systems."
+  />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/case-studies.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="case-studies-page">
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="Parameter Protector home">
+        <svg class="brand-shield" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 4 5v6c0 5 3.2 9.5 8 11 4.8-1.5 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+          <path d="m8.5 12 2.2 2.2L15.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-main">PARAMETER</span>
+          <span class="brand-accent">PROTECTOR</span>
+        </span>
+      </a>
+
+      <ul class="nav-center">
+        <li><a class="nav-trigger" href="#case-studies">Case Studies</a></li>
+        <li><a class="nav-trigger" href="#interactive-run">Run Real Data</a></li>
+        <li><a class="nav-trigger" href="research.html">Theory</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark or light theme">
+          <span data-theme-icon aria-hidden="true">&#9789;</span>
+        </button>
+        <a class="btn btn-demo-border" href="demo.html">Launch Demo</a>
+        <button class="hamburger" type="button" data-mobile-toggle aria-expanded="false" aria-label="Open mobile navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="mobile-menu-inner container">
+      <div class="mobile-menu-head">
+        <strong>Navigation</strong>
+        <button type="button" data-mobile-close aria-label="Close mobile menu">x</button>
+      </div>
+
+      <div class="mobile-menu-grid">
+        <section class="mobile-group" style="--stagger: 0">
+          <h3>Case Studies</h3>
+          <a href="#case-studies">All Case Studies</a>
+          <a href="#interactive-run">Run Real Data</a>
+          <a href="research.html">Research & Theory</a>
+        </section>
+        <section class="mobile-group" style="--stagger: 1">
+          <h3>Core Pages</h3>
+          <a href="index.html">Home</a>
+          <a href="graph-algorithms.html">Graph Algorithms</a>
+          <a href="string-algorithms.html">String Algorithms</a>
+          <a href="visualizer.html">Visualizer</a>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="case-hero" aria-labelledby="caseHeroTitle">
+      <div class="case-hero-grid" aria-hidden="true"></div>
+      <div class="case-hero-glow" aria-hidden="true"></div>
+      <div class="container case-hero-content">
+        <p class="section-label">// APPLICATION LAYER</p>
+        <h1 id="caseHeroTitle">REAL-WORLD APPLICATIONS</h1>
+        <p>Where our algorithms power the digital world</p>
+      </div>
+    </section>
+
+    <section class="section" id="case-studies">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-label">// 8 DETAILED CASE STUDIES</p>
+          <h2 class="section-title">INDUSTRY IMPLEMENTATIONS (EXPANDABLE)</h2>
+        </header>
+
+        <div class="case-study-grid" id="caseStudyGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="interactive-run">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-label">// INTERACTIVE SECTION</p>
+          <h2 class="section-title">Run the algorithm on real data from this case study</h2>
+        </header>
+
+        <div class="interactive-shell">
+          <p>Select a case study preset, then load it directly into the demo page.</p>
+
+          <div class="interactive-controls">
+            <label for="caseStudySelect">
+              Choose Case Study
+              <select id="caseStudySelect" aria-label="Case study preset selector"></select>
+            </label>
+            <button class="btn btn-primary" id="runCaseStudyBtn" type="button">Load Into Demo</button>
+          </div>
+
+          <article class="interactive-preview glass-card">
+            <h3 id="interactiveCaseTitle">Case Study</h3>
+            <p id="interactiveAlgorithmInfo"></p>
+            <p class="preview-impact" id="interactiveImpact"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main container">
+      <section>
+        <a class="brand footer-brand" href="index.html">
+          <svg class="brand-shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.2 9.5 8 11 4.8-1.5 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>
+          <span class="brand-wordmark"><span class="brand-main">PARAMETER</span><span class="brand-accent">PROTECTOR</span></span>
+        </a>
+        <p>Algorithm defense framework for graph and string intelligence.</p>
+        <div class="social-links">
+          <a href="#" aria-label="GitHub">GitHub</a>
+          <a href="#" aria-label="LinkedIn">LinkedIn</a>
+          <a href="#" aria-label="Instagram">Instagram</a>
+        </div>
+      </section>
+
+      <section>
+        <h3>Pages</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="algorithms.html">Algorithms</a>
+        <a href="visualizer.html">Visualizer</a>
+        <a href="demo.html">Demo</a>
+      </section>
+
+      <section>
+        <h3>Algorithms</h3>
+        <a href="graph-algorithms.html">Graph Algorithms</a>
+        <a href="string-algorithms.html">String Algorithms</a>
+        <a href="complexity.html">Complexity</a>
+        <a href="benchmark.html">Benchmark</a>
+      </section>
+
+      <section>
+        <h3>Resources</h3>
+        <a href="docs.html">Documentation</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="research.html">Research</a>
+        <a href="case-studies.html">Case Studies</a>
+      </section>
+
+      <section>
+        <h3>Project Info</h3>
+        <a href="timeline.html">Timeline</a>
+        <a href="team.html">Team</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="contact.html">Contact</a>
+      </section>
+    </div>
+
+    <div class="footer-bottom container">
+      <p>&copy; 2025 Parameter Protector - DAA Course Project</p>
+      <p>Built with Graph Theory + String Matching</p>
+      <p>Made with &hearts; by Team</p>
+    </div>
+  </footer>
+
+  <script src="js/core/main.js"></script>
+  <script src="js/data/case-studies-data.js"></script>
+  <script src="js/case-studies.js"></script>
+</body>
+</html>

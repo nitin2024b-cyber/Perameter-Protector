@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Shield Icon</title>
+  <desc id="desc">Security shield with a check mark for parameter protection.</desc>
+  <defs>
+    <linearGradient id="sShield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#0ea5e9" />
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="22" fill="#0b1220" stroke="#1f3b5f" stroke-width="2" />
+  <path
+    d="M64 20 30 32v26c0 23 13.6 44 34 50 20.4-6 34-27 34-50V32L64 20Z"
+    fill="url(#sShield)"
+    stroke="#d9f8ff"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+  <path
+    d="m48 61 11 11 21-24"
+    fill="none"
+    stroke="#e2fdff"
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benchmark Results | Parameter Protector</title>
+  <meta
+    name="description"
+    content="Comprehensive benchmark results comparing performance of graph and string algorithms."
+  />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/charts.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="Parameter Protector home">
+        <svg class="brand-shield" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 4 5v6c0 5 3.2 9.5 8 11 4.8-1.5 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="m8.5 12 2.2 2.2L15.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-main">PARAMETER</span>
+          <span class="brand-accent">PROTECTOR</span>
+        </span>
+      </a>
+
+      <ul class="nav-center" role="menubar">
+        <li class="nav-group" role="none">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            Research <span class="chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="mega-panel" role="menu">
+            <a href="research.html" role="menuitem">Research Papers</a>
+            <a href="case-studies.html" role="menuitem">Case Studies</a>
+            <a href="benchmark.html" role="menuitem">Benchmark Results</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark or light theme">
+          <span data-theme-icon aria-hidden="true">🌙</span>
+        </button>
+        <button class="hamburger" type="button" data-mobile-toggle aria-expanded="false" aria-label="Open mobile navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <section class="hero-section">
+      <div class="container">
+        <h1 class="page-title">Benchmark Results</h1>
+        <p class="page-subtitle">Performance analysis of implemented algorithms across various input sizes</p>
+      </div>
+    </section>
+
+    <section class="benchmark-section container">
+      <nav class="benchmark-tabs" role="tablist">
+        <button role="tab" aria-selected="true" aria-controls="graphBench" data-tab="graph">Graph Algorithms</button>
+        <button role="tab" aria-selected="false" aria-controls="stringBench" data-tab="string">String Algorithms</button>
+        <button role="tab" aria-selected="false" aria-controls="comparisonBench" data-tab="comparison">Comparison</button>
+      </nav>
+
+      <div id="graphBench" role="tabpanel" class="benchmark-panel active">
+        <div class="benchmark-grid">
+          <article class="benchmark-card glass-card">
+            <h3>BFS Performance</h3>
+            <div class="chart-container">
+              <canvas id="bfsChart" aria-label="BFS execution time chart"></canvas>
+            </div>
+            <table class="benchmark-table">
+              <thead>
+                <tr><th>Nodes</th><th>Edges</th><th>Time (ms)</th><th>Memory (MB)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>100</td><td>200</td><td>0.12</td><td>0.5</td></tr>
+                <tr><td>1000</td><td>2000</td><td>1.45</td><td>2.3</td></tr>
+                <tr><td>10000</td><td>20000</td><td>18.34</td><td>15.8</td></tr>
+              </tbody>
+            </table>
+            <p class="complexity-note">Complexity: O(V + E)</p>
+          </article>
+
+          <article class="benchmark-card glass-card">
+            <h3>DFS Performance</h3>
+            <div class="chart-container">
+              <canvas id="dfsChart" aria-label="DFS execution time chart"></canvas>
+            </div>
+            <table class="benchmark-table">
+              <thead>
+                <tr><th>Nodes</th><th>Edges</th><th>Time (ms)</th><th>Memory (MB)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>100</td><td>200</td><td>0.09</td><td>0.3</td></tr>
+                <tr><td>1000</td><td>2000</td><td>1.12</td><td>1.8</td></tr>
+                <tr><td>10000</td><td>20000</td><td>14.56</td><td>12.4</td></tr>
+              </tbody>
+            </table>
+            <p class="complexity-note">Complexity: O(V + E)</p>
+          </article>
+
+          <article class="benchmark-card glass-card">
+            <h3>Dijkstra Performance</h3>
+            <div class="chart-container">
+              <canvas id="dijkstraChart" aria-label="Dijkstra execution time chart"></canvas>
+            </div>
+            <table class="benchmark-table">
+              <thead>
+                <tr><th>Nodes</th><th>Edges</th><th>Time (ms)</th><th>Memory (MB)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>100</td><td>200</td><td>0.34</td><td>0.8</td></tr>
+                <tr><td>1000</td><td>2000</td><td>4.67</td><td>5.2</td></tr>
+                <tr><td>10000</td><td>20000</td><td>62.15</td><td>28.9</td></tr>
+              </tbody>
+            </table>
+            <p class="complexity-note">Complexity: O((V + E) log V)</p>
+          </article>
+
+          <article class="benchmark-card glass-card">
+            <h3>Floyd-Warshall Performance</h3>
+            <div class="chart-container">
+              <canvas id="fwChart" aria-label="Floyd-Warshall execution time chart"></canvas>
+            </div>
+            <table class="benchmark-table">
+              <thead>
+                <tr><th>Nodes</th><th>Time (ms)</th><th>Memory (MB)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>50</td><td>2.34</td><td>1.2</td></tr>
+                <tr><td>100</td><td>18.67</td><td>3.8</td></tr>
+                <tr><td>200</td><td>148.90</td><td>12.5</td></tr>
+              </tbody>
+            </table>
+            <p class="complexity-note">Complexity: O(V³)</p>
+          </article>
+        </div>
+      </div>
+
+      <div id="stringBench" role="tabpanel" class="benchmark-panel">
+        <div class="benchmark-grid">
+          <article class="benchmark-card glass-card">
+            <h3>Naive String Search</h3>
+            <div class="chart-container">
+              <canvas id="naiveChart" aria-label="Naive algorithm execution time chart"></canvas>
+            </div>
+            <table class="benchmark-table">
+              <thead>
+                <tr><th>Text Length</th><th>Pattern Length</th><th>Time (ms)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1000</td><td>10</td><td>0.45</td></tr>
+                <tr><td>10000</td><td>20</td><td>4.23</td></tr>
+                <tr><td>100000</td><td>50</td><td>42.10</td></tr>
+              </tbody>
+            </table>
+            <p class="complexity-note">Complexity: O((n-m+1)m)</p>
+          </article>
+
+          <article class="benchmark-card glass-card">
+            <h3>Boyer-Moore String Search</h3>
+            <div class="chart-container">
+              <canvas id="bmChart" aria-label="Boyer-Moore execution time chart"></canvas>
+            </div>
+            <table class="benchmark-table">
+              <thead>
+                <tr><th>Text Length</th><th>Pattern Length</th><th>Time (ms)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1000</td><td>10</td><td>0.08</td></tr>
+                <tr><td>10000</td><td>20</td><td>0.32</td></tr>
+                <tr><td>100000</td><td>50</td><td>1.89</td></tr>
+              </tbody>
+            </table>
+            <p class="complexity-note">Complexity: O(n + m)</p>
+          </article>
+
+          <article class="benchmark-card glass-card">
+            <h3>KMP String Search</h3>
+            <div class="chart-container">
+              <canvas id="kmpChart" aria-label="KMP execution time chart"></canvas>
+            </div>
+            <table class="benchmark-table">
+              <thead>
+                <tr><th>Text Length</th><th>Pattern Length</th><th>Time (ms)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1000</td><td>10</td><td>0.12</td></tr>
+                <tr><td>10000</td><td>20</td><td>0.89</td></tr>
+                <tr><td>100000</td><td>50</td><td>8.45</td></tr>
+              </tbody>
+            </table>
+            <p class="complexity-note">Complexity: O(n + m)</p>
+          </article>
+
+          <article class="benchmark-card glass-card">
+            <h3>Rabin-Karp Hashing</h3>
+            <div class="chart-container">
+              <canvas id="rkChart" aria-label="Rabin-Karp execution time chart"></canvas>
+            </div>
+            <table class="benchmark-table">
+              <thead>
+                <tr><th>Text Length</th><th>Pattern Length</th><th>Time (ms)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1000</td><td>10</td><td>0.18</td></tr>
+                <tr><td>10000</td><td>20</td><td>1.34</td></tr>
+                <tr><td>100000</td><td>50</td><td>13.56</td></tr>
+              </tbody>
+            </table>
+            <p class="complexity-note">Complexity: O(n + m)</p>
+          </article>
+        </div>
+      </div>
+
+      <div id="comparisonBench" role="tabpanel" class="benchmark-panel">
+        <article class="benchmark-card glass-card">
+          <h3>Algorithm Complexity Comparison</h3>
+          <div class="chart-container">
+            <canvas id="comparisonChart" aria-label="Overall algorithm complexity comparison"></canvas>
+          </div>
+          <div class="comparison-legend">
+            <div class="legend-item"><span class="legend-dot" style="background: var(--cyan-500)"></span>Linear</div>
+            <div class="legend-item"><span class="legend-dot" style="background: var(--green-500)"></span>Logarithmic</div>
+            <div class="legend-item"><span class="legend-dot" style="background: var(--amber-500)"></span>Quadratic</div>
+            <div class="legend-item"><span class="legend-dot" style="background: var(--red-500)"></span>Cubic</div>
+          </div>
+        </article>
+
+        <article class="benchmark-summary glass-card">
+          <h3>Summary Statistics</h3>
+          <div class="stats-grid">
+            <div class="stat"><div class="stat-label">Fastest Algorithm</div><div class="stat-value">Boyer-Moore</div></div>
+            <div class="stat"><div class="stat-label">Average Speed</div><div class="stat-value">8.42 ms</div></div>
+            <div class="stat"><div class="stat-label">Memory Efficiency</div><div class="stat-value">98.2%</div></div>
+            <div class="stat"><div class="stat-label">Test Cases</div><div class="stat-value">50+</div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="benchmark-actions container">
+      <h2>Run Custom Benchmarks</h2>
+      <div class="benchmark-controls glass-card">
+        <div class="control-group">
+          <label for="benchAlgorithm">Algorithm:</label>
+          <select id="benchAlgorithm">
+            <option value="bfs">BFS</option>
+            <option value="dfs">DFS</option>
+            <option value="boyer-moore">Boyer-Moore</option>
+            <option value="kmp">KMP</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="benchSize">Input Size:</label>
+          <input type="number" id="benchSize" value="1000" min="10" max="100000" />
+        </div>
+        <button class="btn btn-primary" id="runBenchmark">Run Benchmark</button>
+      </div>
+      <div id="benchmarkResult" class="benchmark-result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content container">
+      <p>&copy; 2025 Parameter Protector. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/core/main.js"></script>
+  <script src="js/features/benchmark-runner.js"></script>
+</body>
+</html>

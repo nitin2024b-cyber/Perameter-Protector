@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation | Parameter Protector</title>
+  <meta
+    name="description"
+    content="Three-panel documentation portal for graph and string matching algorithms in Parameter Protector."
+  />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/docs.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="docs-page">
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="Parameter Protector home">
+        <svg class="brand-shield" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 4 5v6c0 5 3.2 9.5 8 11 4.8-1.5 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+          <path d="m8.5 12 2.2 2.2L15.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-main">PARAMETER</span>
+          <span class="brand-accent">PROTECTOR</span>
+        </span>
+      </a>
+
+      <ul class="nav-center">
+        <li><a class="nav-trigger" href="algorithms.html">Algorithms</a></li>
+        <li><a class="nav-trigger" href="visualizer.html">Visualizer</a></li>
+        <li><a class="nav-trigger" href="research.html">Research</a></li>
+        <li><a class="nav-trigger" href="docs.html">Docs</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark or light theme">
+          <span data-theme-icon aria-hidden="true">&#9789;</span>
+        </button>
+        <a class="btn btn-demo-border" href="visualizer.html">Open Visualizer</a>
+        <button class="hamburger" type="button" data-mobile-toggle aria-expanded="false" aria-label="Open mobile navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="mobile-menu-inner container">
+      <div class="mobile-menu-head">
+        <strong>Navigation</strong>
+        <button type="button" data-mobile-close aria-label="Close mobile menu">x</button>
+      </div>
+      <div class="mobile-menu-grid">
+        <section class="mobile-group" style="--stagger: 0">
+          <h3>Docs</h3>
+          <a href="#docsSidebar">Documentation Tree</a>
+          <a href="#docsArticle">Current Page</a>
+          <a href="#docsMiniNav">On This Page</a>
+        </section>
+        <section class="mobile-group" style="--stagger: 1">
+          <h3>Core Pages</h3>
+          <a href="index.html">Home</a>
+          <a href="graph-algorithms.html">Graph Algorithms</a>
+          <a href="string-algorithms.html">String Algorithms</a>
+          <a href="benchmark.html">Benchmark</a>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <main class="docs-main">
+    <div class="docs-layout">
+      <aside class="docs-sidebar" id="docsSidebar" aria-label="Documentation navigation sidebar">
+        <div class="docs-sidebar-inner">
+          <label class="docs-search-wrap" for="docsSearchInput">
+            <span class="docs-search-icon" aria-hidden="true">&#128269;</span>
+            <input id="docsSearchInput" type="search" placeholder="Search docs..." autocomplete="off" />
+          </label>
+          <div class="docs-tree" id="docsTree"></div>
+        </div>
+      </aside>
+
+      <section class="docs-content" id="docsContent">
+        <article class="docs-article glass-card" id="docsArticle">
+          <nav class="doc-breadcrumb" id="docBreadcrumb" aria-label="Breadcrumb"></nav>
+          <header class="doc-header">
+            <h1 id="docTitle">Loading documentation...</h1>
+            <div class="doc-meta">
+              <p id="docUpdated">Last updated: -</p>
+              <p id="docReadingTime">Reading time: -</p>
+            </div>
+          </header>
+
+          <section class="doc-on-page-links">
+            <h2>On this page</h2>
+            <div id="docOnPageLinks"></div>
+          </section>
+
+          <div id="docBody"></div>
+
+          <footer class="doc-footer">
+            <div class="doc-prev-next">
+              <button type="button" class="doc-nav-btn" id="docPrevBtn">&lt;- Previous</button>
+              <button type="button" class="doc-nav-btn" id="docNextBtn">Next -&gt;</button>
+            </div>
+
+            <div class="doc-helpful">
+              <p>Was this helpful?</p>
+              <button class="helpful-btn" type="button" id="helpfulYesBtn">&#128077;</button>
+              <button class="helpful-btn" type="button" id="helpfulNoBtn">&#128078;</button>
+              <span id="helpfulMessage" aria-live="polite"></span>
+            </div>
+          </footer>
+        </article>
+      </section>
+
+      <aside class="docs-mini-nav" id="docsMiniNav" aria-label="Current page table of contents">
+        <div class="docs-mini-nav-inner glass-card">
+          <h2>On this page</h2>
+          <nav id="miniNavLinks"></nav>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/core/main.js"></script>
+  <script src="js/docs.js"></script>
+</body>
+</html>

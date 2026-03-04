@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Changelog | Parameter Protector</title>
+  <meta
+    name="description"
+    content="Complete changelog showing all updates, improvements, and bug fixes in Parameter Protector versions."
+  />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="Parameter Protector home">
+        <svg class="brand-shield" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 4 5v6c0 5 3.2 9.5 8 11 4.8-1.5 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="m8.5 12 2.2 2.2L15.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-main">PARAMETER</span>
+          <span class="brand-accent">PROTECTOR</span>
+        </span>
+      </a>
+
+      <ul class="nav-center" role="menubar">
+        <li class="nav-group" role="none">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            Project <span class="chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="mega-panel" role="menu">
+            <a href="about.html" role="menuitem">About</a>
+            <a href="timeline.html" role="menuitem">Timeline</a>
+            <a href="team.html" role="menuitem">Team</a>
+            <a href="changelog.html" role="menuitem">Changelog</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark or light theme">
+          <span data-theme-icon aria-hidden="true">🌙</span>
+        </button>
+        <button class="hamburger" type="button" data-mobile-toggle aria-expanded="false" aria-label="Open mobile navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <section class="hero-section">
+      <div class="container">
+        <h1 class="page-title">Changelog</h1>
+        <p class="page-subtitle">Version history and release notes</p>
+      </div>
+    </section>
+
+    <section class="changelog-section container">
+      <div class="changelog-filter">
+        <label for="versionFilter">Filter by version:</label>
+        <select id="versionFilter">
+          <option value="">All versions</option>
+          <option value="1.0">v1.0.x</option>
+          <option value="0.9">v0.9.x</option>
+          <option value="0.8">v0.8.x</option>
+        </select>
+      </div>
+
+      <article class="changelog-entry glass-card" data-version="1.0">
+        <div class="changelog-header">
+          <h2>Version 1.0.2</h2>
+          <time datetime="2025-03-01">March 1, 2025</time>
+          <span class="badge">Latest</span>
+        </div>
+        <div class="changelog-body">
+          <h3>🐛 Bug Fixes</h3>
+          <ul>
+            <li>Fixed memory leak in graph visualizer when switching algorithms quickly</li>
+            <li>Resolved race condition in string-canvas rendering</li>
+            <li>Fixed theme toggle not persisting on page reload on certain browsers</li>
+            <li>Corrected heatmap color gradient interpolation for large datasets</li>
+          </ul>
+          <h3>⚡ Performance</h3>
+          <ul>
+            <li>Optimized canvas rendering reducing re-paints by 35%</li>
+            <li>Improved animation frame timing for smoother transitions</li>
+            <li>Reduced bundle size by 12KB through code splitting</li>
+          </ul>
+          <h3>📝 Documentation</h3>
+          <ul>
+            <li>Updated API documentation for visualizer APIs</li>
+            <li>Added TypeScript definitions for better IDE support</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="changelog-entry glass-card" data-version="1.0">
+        <div class="changelog-header">
+          <h2>Version 1.0.1</h2>
+          <time datetime="2025-02-15">February 15, 2025</time>
+        </div>
+        <div class="changelog-body">
+          <h3>🎨 UI Enhancements</h3>
+          <ul>
+            <li>Redesigned benchmark dashboard with improved readability</li>
+            <li>Enhanced dark mode with adjusted contrast ratios</li>
+            <li>Added animation preferences for accessibility</li>
+          </ul>
+          <h3>🐛 Bug Fixes</h3>
+          <ul>
+            <li>Fixed mobile responsive layout on small screens</li>
+            <li>Corrected algorithm step descriptions in quiz mode</li>
+            <li>Resolved keyboard navigation issues in playground</li>
+          </ul>
+          <h3>✨ New Features</h3>
+          <ul>
+            <li>Added export to PDF functionality</li>
+            <li>Implemented algorithm complexity comparison chart</li>
+            <li>New sharing options with social media integration</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="changelog-entry glass-card" data-version="1.0">
+        <div class="changelog-header">
+          <h2>Version 1.0.0</h2>
+          <time datetime="2025-01-10">January 10, 2025</time>
+          <span class="badge">Release</span>
+        </div>
+        <div class="changelog-body">
+          <h3>🎉 Major Release</h3>
+          <ul>
+            <li>Official v1.0 release of Parameter Protector</li>
+            <li>Complete implementation of 15+ core algorithms</li>
+            <li>Production-ready visualizer with full feature set</li>
+          </ul>
+          <h3>✨ Features</h3>
+          <ul>
+            <li>Interactive graph and string algorithm visualizations</li>
+            <li>Real-time step-by-step execution</li>
+            <li>Comprehensive benchmark suite</li>
+            <li>Algorithm complexity analysis tools</li>
+            <li>Quiz system with progress tracking</li>
+          </ul>
+          <h3>📚 Documentation</h3>
+          <ul>
+            <li>Complete API documentation</li>
+            <li>Algorithm walkthroughs and tutorials</li>
+            <li>Code examples and best practices guide</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="changelog-entry glass-card" data-version="0.9">
+        <div class="changelog-header">
+          <h2>Version 0.9.5</h2>
+          <time datetime="2024-12-01">December 1, 2024</time>
+          <span class="badge">Beta</span>
+        </div>
+        <div class="changelog-body">
+          <h3>✨ New Features</h3>
+          <ul>
+            <li>Added Dijkstra's algorithm with interactive visualization</li>
+            <li>Implemented Floyd-Warshall with matrix visualization</li>
+            <li>New benchmark comparison feature</li>
+          </ul>
+          <h3>🐛 Bug Fixes</h3>
+          <ul>
+            <li>Fixed edge rendering in graph visualizer</li>
+            <li>Corrected algorithm execution timing</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="changelog-entry glass-card" data-version="0.9">
+        <div class="changelog-header">
+          <h2>Version 0.9.0</h2>
+          <time datetime="2024-11-20">November 20, 2024</time>
+        </div>
+        <div class="changelog-body">
+          <h3>🎯 Public Beta Release</h3>
+          <ul>
+            <li>Beta launch of Parameter Protector</li>
+            <li>Core algorithms implemented (BFS, DFS, Boyer-Moore, KMP, etc.)</li>
+            <li>Initial visualizer framework</li>
+            <li>Community feedback portal opened</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="changelog-entry glass-card" data-version="0.8">
+        <div class="changelog-header">
+          <h2>Version 0.8.0</h2>
+          <time datetime="2024-07-01">July 1, 2024</time>
+          <span class="badge">Alpha</span>
+        </div>
+        <div class="changelog-body">
+          <h3>🏗️ Development Release</h3>
+          <ul>
+            <li>Foundation architecture established</li>
+            <li>Core framework completed</li>
+            <li>Initial algorithm implementations started</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="release-notes-section container">
+      <h2>Release Notes Archive</h2>
+      <p>For detailed release notes and migration guides, see individual version documentation.</p>
+      <ul class="release-notes-list">
+        <li><a href="#v1.0.2">v1.0.2 Release Notes →</a></li>
+        <li><a href="#v1.0.1">v1.0.1 Release Notes →</a></li>
+        <li><a href="#v1.0.0">v1.0.0 Release Notes →</a></li>
+        <li><a href="#v0.9.5">v0.9.5 Release Notes →</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content container">
+      <p>&copy; 2025 Parameter Protector. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/core/main.js"></script>
+</body>
+</html>

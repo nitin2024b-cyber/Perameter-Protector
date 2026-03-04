@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visualizer Lab | Parameter Protector</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/visualizer-lab.css" />
+</head>
+<body class="lab-body">
+  <header class="lab-topbar">
+    <div class="lab-top-left">
+      <a class="lab-logo" href="index.html" aria-label="Back to home">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 4 5v6c0 5 3.2 9.5 8 11 4.8-1.5 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+          <path d="m8.5 12 2.2 2.2L15.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>PARAMETER PROTECTOR</span>
+      </a>
+    </div>
+    <div class="lab-top-center">VISUALIZER LAB</div>
+    <div class="lab-top-right">
+      <button id="exportPngBtn" class="lab-top-btn" type="button">Export PNG</button>
+      <button id="shareUrlBtn" class="lab-top-btn" type="button">Share URL</button>
+      <button id="helpBtn" class="lab-top-btn" type="button">Help ?</button>
+    </div>
+  </header>
+
+  <main class="lab-main" aria-label="Visualizer workspace">
+    <aside class="lab-panel left-panel">
+      <div class="mode-tabs" role="tablist" aria-label="Visualizer mode">
+        <button class="mode-tab active" type="button" data-mode-tab="graph">GRAPH</button>
+        <button class="mode-tab" type="button" data-mode-tab="string">STRING</button>
+        <button class="mode-tab" type="button" data-mode-tab="tree">TREE</button>
+        <span class="tab-indicator" aria-hidden="true"></span>
+      </div>
+
+      <section class="mode-panel active" data-mode-panel="graph">
+        <h2>Control Station</h2>
+
+        <label class="field-label" for="graphAlgorithm">Algorithm Select</label>
+        <div class="select-wrap">
+          <select id="graphAlgorithm">
+            <option value="bfs">BFS</option>
+            <option value="dfs">DFS</option>
+            <option value="dijkstra">Dijkstra</option>
+            <option value="bellman-ford">Bellman-Ford</option>
+            <option value="prim">Prim</option>
+            <option value="kruskal">Kruskal</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div>
+            <label class="field-label" for="graphStart">Start Node</label>
+            <input id="graphStart" type="text" placeholder="A or 1" />
+          </div>
+          <div>
+            <label class="field-label" for="graphEnd">End Node</label>
+            <input id="graphEnd" type="text" placeholder="F or 8" />
+          </div>
+        </div>
+
+        <p class="field-label">Graph Type</p>
+        <div class="toggle-grid">
+          <button class="toggle-btn active" type="button" data-toggle="directed" data-group="direction">Directed</button>
+          <button class="toggle-btn" type="button" data-toggle="undirected" data-group="direction">Undirected</button>
+          <button class="toggle-btn active" type="button" data-toggle="weighted" data-group="weight">Weighted</button>
+          <button class="toggle-btn" type="button" data-toggle="unweighted" data-group="weight">Unweighted</button>
+        </div>
+
+        <p class="field-label">Add Controls</p>
+        <div class="mini-grid">
+          <button id="addNodeBtn" class="mini-action" type="button">+ Add Node</button>
+          <button id="addEdgeBtn" class="mini-action" type="button">+ Add Edge</button>
+          <button id="removeBtn" class="mini-action danger" type="button">- Remove</button>
+          <button id="editWeightBtn" class="mini-action" type="button">Edit Weight</button>
+        </div>
+
+        <p class="field-label">Preset Graphs</p>
+        <div class="preset-list">
+          <button class="preset-btn" type="button" data-preset="small">Small (5 nodes)</button>
+          <button class="preset-btn" type="button" data-preset="medium">Medium (10 nodes)</button>
+          <button class="preset-btn" type="button" data-preset="large">Large (15 nodes)</button>
+          <button class="preset-btn" type="button" data-preset="grid">Grid Graph</button>
+          <button class="preset-btn" type="button" data-preset="complete">Complete Graph</button>
+          <button class="preset-btn" type="button" data-preset="tree">Tree Graph</button>
+          <button class="preset-btn" type="button" data-preset="random">Random Graph</button>
+        </div>
+
+        <div class="speed-wrap-panel">
+          <label class="field-label" for="graphSpeed">Speed</label>
+          <input id="graphSpeed" type="range" min="50" max="1000" step="50" value="300" />
+          <div class="speed-caption"><span>50ms</span><strong id="graphSpeedValue">300ms</strong><span>1000ms</span></div>
+          <div class="playback-row">
+            <button id="stepFirstBtn" class="playback-btn" type="button">First</button>
+            <button id="stepPrevBtn" class="playback-btn" type="button">Prev</button>
+            <button id="playPauseBtn" class="playback-btn active" type="button">Pause</button>
+            <button id="stepNextBtn" class="playback-btn" type="button">Next</button>
+            <button id="stepLastBtn" class="playback-btn" type="button">Last</button>
+          </div>
+        </div>
+
+        <button id="runGraphBtn" class="run-btn" type="button">Run Algorithm</button>
+        <button id="resetGraphBtn" class="reset-btn" type="button">Reset</button>
+      </section>
+
+      <section class="mode-panel" data-mode-panel="string">
+        <h2>Control Station</h2>
+
+        <label class="field-label" for="stringText">Text Input</label>
+        <textarea id="stringText" rows="3" placeholder="Enter your text here...">ABABDABACDABABCABAB</textarea>
+        <p class="meta-line"><span id="textCounter">19</span> characters</p>
+
+        <label class="field-label">Pattern Input(s)</label>
+        <div id="patternList" class="pattern-list">
+          <div class="pattern-row">
+            <input type="text" data-pattern-input value="ABABCABAB" />
+            <button class="remove-pattern" type="button" aria-label="Remove pattern">x</button>
+          </div>
+        </div>
+        <button id="addPatternBtn" class="mini-action" type="button">+ Add Pattern</button>
+
+        <p class="field-label">Algorithm Select</p>
+        <div class="algo-radio-grid">
+          <label><input type="radio" name="stringAlgorithm" value="kmp" checked />KMP</label>
+          <label><input type="radio" name="stringAlgorithm" value="rabin-karp" />Rabin-Karp</label>
+          <label><input type="radio" name="stringAlgorithm" value="aho-corasick" />Aho-Corasick</label>
+          <label><input type="radio" name="stringAlgorithm" value="boyer-moore" />Boyer-Moore</label>
+          <label><input type="radio" name="stringAlgorithm" value="z-algorithm" />Z-Algorithm</label>
+          <label><input type="radio" name="stringAlgorithm" value="naive" />Naive</label>
+        </div>
+
+        <p class="field-label">Options</p>
+        <div class="option-grid">
+          <label><input id="optCase" type="checkbox" />Case Sensitive</label>
+          <label><input id="optWhole" type="checkbox" />Whole Word</label>
+          <label><input id="optRegex" type="checkbox" />Regex Mode</label>
+        </div>
+
+        <div class="speed-wrap-panel">
+          <label class="field-label" for="stringSpeed">Speed</label>
+          <input id="stringSpeed" type="range" min="50" max="1000" step="50" value="280" />
+          <div class="speed-caption"><span>50ms</span><strong id="stringSpeedValue">280ms</strong><span>1000ms</span></div>
+        </div>
+
+        <button id="runStringBtn" class="run-btn" type="button">Find Pattern</button>
+        <button id="resetStringBtn" class="reset-btn" type="button">Reset</button>
+      </section>
+
+      <section class="mode-panel" data-mode-panel="tree">
+        <h2>Control Station</h2>
+        <p class="placeholder-copy">Tree mode is available for hierarchical traversal demos and will share the same playback station.</p>
+        <button id="seedTreeBtn" class="run-btn" type="button">Generate Sample Tree</button>
+      </section>
+    </aside>
+
+    <section class="center-stage">
+      <div class="stage-header">
+        <strong id="stageTitle">Graph Canvas</strong>
+        <span id="matchBadge" class="match-badge">0 matches found</span>
+      </div>
+
+      <div id="stageCanvasHost" class="canvas-host">
+        <canvas id="graphCanvas" aria-label="Graph visualizer canvas"></canvas>
+        <canvas id="stringCanvas" aria-label="String visualizer canvas" hidden></canvas>
+        <div id="treeCanvas" class="tree-placeholder" hidden>TREE VISUALIZER STAGE</div>
+
+        <div id="stringIndexTooltip" class="index-tooltip" hidden></div>
+
+        <div id="graphContextMenu" class="context-menu" hidden>
+          <button type="button" data-context-action="start">Set Start</button>
+          <button type="button" data-context-action="end">Set End</button>
+          <button type="button" data-context-action="rename">Rename</button>
+          <button type="button" data-context-action="delete">Delete</button>
+        </div>
+
+        <div class="zoom-controls">
+          <button id="zoomInBtn" type="button">+</button>
+          <button id="zoomOutBtn" type="button">-</button>
+          <button id="zoomFitBtn" type="button">Fit</button>
+          <button id="zoomCenterBtn" type="button">Center</button>
+        </div>
+      </div>
+
+      <div id="stringLowerBar" class="string-lower-bar" hidden>
+        <div id="kmpTable" class="kmp-table"></div>
+        <div class="timeline-wrap">
+          <label for="timelineScrubber">Timeline</label>
+          <input id="timelineScrubber" type="range" min="0" max="0" step="1" value="0" />
+        </div>
+      </div>
+    </section>
+
+    <aside class="lab-panel right-panel">
+      <div class="right-tabs" role="tablist" aria-label="Information tabs">
+        <button class="right-tab active" type="button" data-right-tab="log">LOG</button>
+        <button class="right-tab" type="button" data-right-tab="info">INFO</button>
+        <button class="right-tab" type="button" data-right-tab="stats">STATS</button>
+        <button class="right-tab" type="button" data-right-tab="code">CODE</button>
+      </div>
+
+      <section class="right-panel-body active" data-right-panel="log">
+        <div id="logConsole" class="log-console"></div>
+        <div class="right-actions">
+          <button id="clearLogBtn" class="mini-action" type="button">Clear Log</button>
+          <button id="exportLogBtn" class="mini-action" type="button">Export Log .txt</button>
+        </div>
+      </section>
+
+      <section class="right-panel-body" data-right-panel="info">
+        <article class="info-card">
+          <h3 id="infoTitle">Breadth-First Search</h3>
+          <p id="infoCategory">Category: Graph Traversal</p>
+          <p id="infoComplexity">Time: O(V+E), Space: O(V)</p>
+          <p id="infoDescription">Queue-based level-order exploration for connected data.</p>
+          <a id="infoDocsLink" href="docs.html">View full docs -></a>
+        </article>
+      </section>
+
+      <section class="right-panel-body" data-right-panel="stats">
+        <div class="stats-grid">
+          <div><span>Steps taken</span><strong id="statSteps">0</strong></div>
+          <div><span>Comparisons made</span><strong id="statComparisons">0</strong></div>
+          <div><span>Matches/Paths found</span><strong id="statMatches">0</strong></div>
+          <div><span>Time elapsed</span><strong id="statElapsed">0ms</strong></div>
+          <div><span>Memory used</span><strong id="statMemory">~O(n)</strong></div>
+        </div>
+        <div class="progress-wrap">
+          <span>Progress</span>
+          <div class="progress-track"><span id="progressFill"></span></div>
+          <small id="progressLabel">0%</small>
+        </div>
+      </section>
+
+      <section class="right-panel-body" data-right-panel="code">
+        <div class="code-head-row">
+          <strong id="codeTitle">Algorithm Source</strong>
+          <button id="copyCodeBtn" class="mini-action" type="button">Copy</button>
+        </div>
+        <ol id="codeLines" class="code-lines-panel"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <div id="helpModal" class="help-modal" hidden>
+    <div class="help-card">
+      <h2>Visualizer Help</h2>
+      <p>Graph: left click to place/select, drag to move, wheel to zoom, middle drag to pan, right click for node actions.</p>
+      <p>String: run selected matcher, then use timeline scrubber to inspect any step.</p>
+      <button id="closeHelpBtn" class="mini-action" type="button">Close</button>
+    </div>
+  </div>
+
+  <script src="js/visualizers/graph-canvas.js"></script>
+  <script src="js/visualizer-lab.js"></script>
+</body>
+</html>

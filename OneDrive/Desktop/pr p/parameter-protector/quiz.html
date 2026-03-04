@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz | Parameter Protector</title>
+  <meta
+    name="description"
+    content="Interactive quiz with 50+ questions on graph and string matching algorithms."
+  />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/quiz.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="quiz-page">
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="Parameter Protector home">
+        <svg class="brand-shield" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 4 5v6c0 5 3.2 9.5 8 11 4.8-1.5 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+          <path d="m8.5 12 2.2 2.2L15.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-main">PARAMETER</span>
+          <span class="brand-accent">PROTECTOR</span>
+        </span>
+      </a>
+
+      <ul class="nav-center">
+        <li><a class="nav-trigger" href="#quizSetupScreen">Quiz Setup</a></li>
+        <li><a class="nav-trigger" href="#leaderboardSection">Leaderboard</a></li>
+        <li><a class="nav-trigger" href="algorithms.html">Algorithms</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark or light theme">
+          <span data-theme-icon aria-hidden="true">&#9789;</span>
+        </button>
+        <a class="btn btn-demo-border" href="visualizer.html">Open Visualizer</a>
+        <button class="hamburger" type="button" data-mobile-toggle aria-expanded="false" aria-label="Open mobile navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="mobile-menu-inner container">
+      <div class="mobile-menu-head">
+        <strong>Navigation</strong>
+        <button type="button" data-mobile-close aria-label="Close mobile menu">x</button>
+      </div>
+
+      <div class="mobile-menu-grid">
+        <section class="mobile-group" style="--stagger: 0">
+          <h3>Quiz</h3>
+          <a href="#quizSetupScreen">Setup</a>
+          <a href="#leaderboardSection">Leaderboard</a>
+          <a href="index.html">Home</a>
+        </section>
+        <section class="mobile-group" style="--stagger: 1">
+          <h3>Learn</h3>
+          <a href="graph-algorithms.html">Graph Algorithms</a>
+          <a href="string-algorithms.html">String Algorithms</a>
+          <a href="research.html">Research</a>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="quiz-hero">
+      <div class="quiz-hero-grid" aria-hidden="true"></div>
+      <div class="quiz-hero-glow" aria-hidden="true"></div>
+      <div class="container quiz-hero-content">
+        <p class="section-label">// QUIZ MODE</p>
+        <h1>TEST YOUR KNOWLEDGE</h1>
+        <p>50+ questions on Graph and String Matching Algorithms</p>
+      </div>
+    </section>
+
+    <section class="section quiz-core-section">
+      <div class="container">
+        <section class="quiz-screen" id="quizSetupScreen" aria-labelledby="setupTitle">
+          <header class="section-head">
+            <p class="section-label">// QUIZ SETUP SCREEN</p>
+            <h2 class="section-title" id="setupTitle">Configure Your Quiz</h2>
+          </header>
+
+          <div class="setup-shell glass-card">
+            <div class="setup-group">
+              <h3>Topic Select</h3>
+              <p>Multi-select chips:</p>
+              <div class="chip-row" id="topicChipRow" role="group" aria-label="Quiz topics">
+                <button class="quiz-chip active" type="button" data-topic="all" aria-pressed="true">All</button>
+                <button class="quiz-chip" type="button" data-topic="graph" aria-pressed="false">Graph Algorithms</button>
+                <button class="quiz-chip" type="button" data-topic="string" aria-pressed="false">String Matching</button>
+                <button class="quiz-chip" type="button" data-topic="complexity" aria-pressed="false">Complexity</button>
+                <button class="quiz-chip" type="button" data-topic="applications" aria-pressed="false">Applications</button>
+              </div>
+            </div>
+
+            <div class="setup-group">
+              <h3>Difficulty</h3>
+              <div class="chip-row" id="difficultyChipRow" role="group" aria-label="Difficulty selection">
+                <button class="quiz-chip" type="button" data-difficulty="easy" aria-pressed="false">Easy</button>
+                <button class="quiz-chip" type="button" data-difficulty="medium" aria-pressed="false">Medium</button>
+                <button class="quiz-chip" type="button" data-difficulty="hard" aria-pressed="false">Hard</button>
+                <button class="quiz-chip active" type="button" data-difficulty="mixed" aria-pressed="true">Mixed</button>
+              </div>
+            </div>
+
+            <div class="setup-group">
+              <h3>Question Count</h3>
+              <div class="chip-row" id="countChipRow" role="group" aria-label="Question count selection">
+                <button class="quiz-chip" type="button" data-count="10" aria-pressed="false">10</button>
+                <button class="quiz-chip active" type="button" data-count="20" aria-pressed="true">20</button>
+                <button class="quiz-chip" type="button" data-count="30" aria-pressed="false">30</button>
+                <button class="quiz-chip" type="button" data-count="50" aria-pressed="false">50</button>
+              </div>
+            </div>
+
+            <div class="setup-group">
+              <h3>Timer</h3>
+              <div class="chip-row" id="timerChipRow" role="group" aria-label="Timer selection">
+                <button class="quiz-chip active" type="button" data-timer="0" aria-pressed="true">Off</button>
+                <button class="quiz-chip" type="button" data-timer="30" aria-pressed="false">30 sec/q</button>
+                <button class="quiz-chip" type="button" data-timer="60" aria-pressed="false">60 sec/q</button>
+              </div>
+            </div>
+
+            <p class="setup-notice" id="setupNotice" hidden></p>
+            <button class="btn btn-primary start-quiz-btn" id="startQuizBtn" type="button">START QUIZ -&gt;</button>
+          </div>
+        </section>
+
+        <section class="quiz-screen" id="quizPlayScreen" aria-labelledby="playTitle" hidden>
+          <header class="section-head">
+            <p class="section-label">// QUIZ IN PROGRESS</p>
+            <h2 class="section-title" id="playTitle">Answer the Current Question</h2>
+          </header>
+
+          <div class="quiz-progress-wrap glass-card">
+            <div class="progress-meta">
+              <p id="progressLabel">Question 1 of 20</p>
+              <div class="timer-wrap" id="timerWrap" hidden>
+                <div class="timer-ring-shell">
+                  <svg class="timer-ring" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="timer-bg" cx="60" cy="60" r="52"></circle>
+                    <circle class="timer-fg" cx="60" cy="60" r="52" id="timerCircle"></circle>
+                  </svg>
+                  <span id="timerText">60</span>
+                </div>
+              </div>
+            </div>
+            <div class="progress-bar">
+              <span id="progressFill"></span>
+            </div>
+          </div>
+
+          <article class="question-card glass-card">
+            <h3 class="question-text" id="questionText">Question text</h3>
+            <pre class="question-code" id="questionCode" hidden></pre>
+            <pre class="question-diagram" id="questionDiagram" hidden></pre>
+
+            <div class="option-list" id="optionList" role="listbox" aria-label="Answer options"></div>
+
+            <div class="question-actions">
+              <button class="btn btn-primary" id="submitAnswerBtn" type="button">SUBMIT</button>
+              <button class="btn btn-mini" id="nextQuestionBtn" type="button" hidden>NEXT -&gt;</button>
+            </div>
+
+            <details class="explanation-box" id="explanationBox" hidden>
+              <summary id="explanationSummary">Why this is correct</summary>
+              <p id="explanationText"></p>
+            </details>
+          </article>
+        </section>
+
+        <section class="quiz-screen" id="quizResultScreen" aria-labelledby="resultTitle" hidden>
+          <header class="section-head">
+            <p class="section-label">// RESULTS SCREEN</p>
+            <h2 class="section-title" id="resultTitle">Quiz Performance Summary</h2>
+          </header>
+
+          <div class="result-shell glass-card">
+            <div class="result-top">
+              <div class="score-donut" id="scoreDonut">
+                <span id="scorePercent">0%</span>
+              </div>
+              <div class="grade-wrap">
+                <p class="grade-badge" id="gradeBadge">A</p>
+                <p class="grade-description" id="gradeDescription"></p>
+              </div>
+            </div>
+
+            <div class="result-stats">
+              <p><strong id="correctCount">0</strong> Correct</p>
+              <p><strong id="wrongCount">0</strong> Wrong</p>
+              <p><strong id="skippedCount">0</strong> Skipped</p>
+              <p><strong id="timeTaken">0m 00s</strong> Time taken</p>
+              <p><strong id="bestCategory">-</strong> Best category</p>
+              <p><strong id="worstCategory">-</strong> Worst category</p>
+            </div>
+
+            <div class="leaderboard-save">
+              <label for="leaderboardName">Save score to leaderboard</label>
+              <div class="leaderboard-save-row">
+                <input type="text" id="leaderboardName" maxlength="24" placeholder="Enter your name" />
+                <button class="btn btn-mini" id="saveScoreBtn" type="button">Save Score</button>
+              </div>
+              <p class="save-message" id="saveMessage"></p>
+            </div>
+
+            <section class="review-section">
+              <h3>Review Answers</h3>
+              <div id="reviewList"></div>
+            </section>
+
+            <div class="result-actions">
+              <button class="btn btn-primary" id="retryQuizBtn" type="button">RETRY QUIZ</button>
+              <button class="btn btn-mini" id="shareScoreBtn" type="button">SHARE SCORE</button>
+              <a class="btn btn-ghost" href="index.html">BACK TO HOME</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" id="leaderboardSection">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-label">// LEADERBOARD (LOCALSTORAGE)</p>
+          <h2 class="section-title">Top 10 Scores</h2>
+        </header>
+
+        <div class="leaderboard-shell glass-card">
+          <table class="leaderboard-table" aria-label="Local leaderboard table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Name</th>
+                <th>Score</th>
+                <th>Date</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main container">
+      <section>
+        <a class="brand footer-brand" href="index.html">
+          <svg class="brand-shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.2 9.5 8 11 4.8-1.5 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>
+          <span class="brand-wordmark"><span class="brand-main">PARAMETER</span><span class="brand-accent">PROTECTOR</span></span>
+        </a>
+        <p>Algorithm defense framework for graph and string intelligence.</p>
+        <div class="social-links">
+          <a href="#" aria-label="GitHub">GitHub</a>
+          <a href="#" aria-label="LinkedIn">LinkedIn</a>
+          <a href="#" aria-label="Instagram">Instagram</a>
+        </div>
+      </section>
+
+      <section>
+        <h3>Pages</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="algorithms.html">Algorithms</a>
+        <a href="visualizer.html">Visualizer</a>
+        <a href="quiz.html">Quiz</a>
+      </section>
+
+      <section>
+        <h3>Algorithms</h3>
+        <a href="graph-algorithms.html">Graph Algorithms</a>
+        <a href="string-algorithms.html">String Algorithms</a>
+        <a href="complexity.html">Complexity</a>
+        <a href="benchmark.html">Benchmark</a>
+      </section>
+
+      <section>
+        <h3>Resources</h3>
+        <a href="docs.html">Documentation</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="research.html">Research</a>
+        <a href="case-studies.html">Case Studies</a>
+      </section>
+
+      <section>
+        <h3>Project Info</h3>
+        <a href="timeline.html">Timeline</a>
+        <a href="team.html">Team</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="contact.html">Contact</a>
+      </section>
+    </div>
+
+    <div class="footer-bottom container">
+      <p>&copy; 2025 Parameter Protector - DAA Course Project</p>
+      <p>Built with Graph Theory + String Matching</p>
+      <p>Made with &hearts; by Team</p>
+    </div>
+  </footer>
+
+  <script src="js/core/main.js"></script>
+  <script src="js/data/quiz-questions.js"></script>
+  <script src="js/features/quiz-engine.js"></script>
+</body>
+</html>

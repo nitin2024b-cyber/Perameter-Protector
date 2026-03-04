@@ -1,0 +1,252 @@
+﻿@media (max-width: 1200px) {
+  .hero-title {
+    font-size: clamp(2.6rem, 7.2vw, 5rem);
+  }
+
+  .algo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer-main {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer-main > section:first-child {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 1024px) {
+  .nav-center,
+  .nav-right .btn-demo-border {
+    display: none;
+  }
+
+  .hamburger {
+    display: inline-grid;
+  }
+
+  .hero {
+    padding-top: 5rem;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+
+  .hero-right {
+    min-height: 380px;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stack-wrap {
+    min-height: 300px;
+  }
+
+  .algo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pipeline-flow {
+    grid-template-columns: 1fr;
+  }
+
+  .pipeline-connector {
+    width: 2px;
+    height: 44px;
+    justify-self: center;
+  }
+
+  .pipeline-connector::before {
+    right: auto;
+    left: -3px;
+    top: auto;
+    bottom: -7px;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 7px solid rgba(34, 211, 238, 0.72);
+    border-bottom: 0;
+  }
+
+  .pipeline-connector::after {
+    top: 0;
+    left: -5px;
+    animation-name: connectorTravelVertical;
+  }
+
+  @keyframes connectorTravelVertical {
+    0% { transform: translateY(0%); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(100%); opacity: 0; }
+  }
+
+  .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "live live"
+      "step pattern"
+      "heat quiz"
+      "export bench";
+  }
+
+  .curriculum-grid,
+  .benchmark-grid,
+  .demo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: min(var(--site-max), calc(100% - 1.5rem));
+  }
+
+  .hero {
+    min-height: 100vh;
+    padding-bottom: 5.8rem;
+  }
+
+  .hero-badge {
+    font-size: 0.66rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-right {
+    min-height: 320px;
+  }
+
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .ticker-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 52vw;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scroll-snap-type: x mandatory;
+  }
+
+  .ticker-item {
+    scroll-snap-align: start;
+  }
+
+  .stats-ticker {
+    overflow: hidden;
+  }
+
+  .ticker-track.marquee-enabled {
+    width: max-content;
+    display: flex;
+    overflow: visible;
+    scroll-snap-type: none;
+    margin-inline: 0;
+    animation: tickerMarquee 18s linear infinite;
+  }
+
+  .ticker-track.marquee-enabled .ticker-item {
+    width: 44vw;
+    min-width: 44vw;
+  }
+
+  .ticker-item::after {
+    display: none;
+  }
+
+  .algo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "live"
+      "step"
+      "pattern"
+      "heat"
+      "quiz"
+      "export"
+      "bench";
+  }
+
+  .complex-row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .complex-row::after {
+    left: 0;
+    right: auto;
+  }
+
+  .newsletter-form {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-main > section:first-child {
+    grid-column: span 2;
+  }
+
+  .footer-bottom {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-bottom p:nth-child(2),
+  .footer-bottom p:nth-child(3) {
+    text-align: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand-wordmark {
+    font-size: 0.74rem;
+  }
+
+  .icon-btn,
+  .hamburger {
+    width: 32px;
+    height: 32px;
+  }
+
+  .section {
+    padding: 3.6rem 0;
+  }
+
+  .hero-subtext,
+  .overview-copy p,
+  .bento-card p,
+  .pipeline-step p {
+    font-size: 0.78rem;
+  }
+
+  .scroll-indicator {
+    bottom: 0.8rem;
+  }
+
+  .app-scroll {
+    grid-auto-columns: minmax(82vw, 1fr);
+  }
+
+  .mobile-group {
+    padding: 0.72rem;
+  }
+}

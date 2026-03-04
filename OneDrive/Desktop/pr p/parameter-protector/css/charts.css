@@ -1,0 +1,480 @@
+.page-main {
+  padding-bottom: 3rem;
+}
+
+.hero-section {
+  position: relative;
+  padding: clamp(4rem, 7vw, 6rem) 0 2.2rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(circle at 14% 0%, rgba(34, 211, 238, 0.14), transparent 34%),
+    radial-gradient(circle at 86% 12%, rgba(124, 58, 237, 0.12), transparent 36%);
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(2rem, 6.8vw, 4rem);
+  line-height: 1.04;
+  text-transform: uppercase;
+}
+
+.page-subtitle {
+  margin-top: 0.8rem;
+  max-width: 64ch;
+  color: var(--text-secondary);
+}
+
+.benchmark-section {
+  margin-top: 1.5rem;
+}
+
+.benchmark-tabs {
+  position: sticky;
+  top: calc(var(--header-height) + 0.65rem);
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.58rem;
+  padding: 0.55rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: linear-gradient(180deg, rgba(13, 17, 23, 0.95), rgba(13, 17, 23, 0.8));
+  box-shadow: var(--shadow-soft);
+}
+
+.benchmark-tabs button {
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  padding: 0.68rem 0.7rem;
+  text-align: center;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.benchmark-tabs button:hover,
+.benchmark-tabs button:focus-visible {
+  color: var(--text-primary);
+  border-color: var(--border-cyan);
+  transform: translateY(-1px);
+}
+
+.benchmark-tabs button[aria-selected="true"],
+.benchmark-tabs button.is-active {
+  color: #03131d;
+  border-color: rgba(34, 211, 238, 0.95);
+  background: linear-gradient(120deg, #22d3ee, #67e8f9);
+  box-shadow: 0 10px 22px rgba(34, 211, 238, 0.26);
+}
+
+.benchmark-panel {
+  margin-top: 1.1rem;
+  display: none;
+  animation: panelEnter 0.38s ease both;
+}
+
+.benchmark-panel.active {
+  display: block;
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.benchmark-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.benchmark-card {
+  padding: 1rem;
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+}
+
+.benchmark-card > h3 {
+  margin: 0;
+  font-size: clamp(1rem, 2.1vw, 1.3rem);
+  line-height: 1.2;
+}
+
+.chart-container {
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)),
+    radial-gradient(circle at 10% -20%, rgba(34, 211, 238, 0.16), transparent 50%);
+  min-height: 210px;
+  padding: 0.58rem;
+}
+
+.chart-container canvas {
+  width: 100%;
+  height: 190px;
+}
+
+.benchmark-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border-soft);
+  border-radius: 11px;
+  overflow: hidden;
+  font-size: 0.76rem;
+}
+
+.benchmark-table thead th {
+  text-align: left;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 0.52rem 0.54rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.benchmark-table tbody td {
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  padding: 0.5rem 0.54rem;
+}
+
+.benchmark-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.benchmark-table tbody tr:hover td {
+  background: rgba(34, 211, 238, 0.08);
+  color: var(--text-primary);
+}
+
+.complexity-note {
+  margin: 0;
+  padding: 0.44rem 0.62rem;
+  width: fit-content;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.42);
+  color: var(--cyan);
+  background: rgba(34, 211, 238, 0.1);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+#comparisonBench {
+  display: none;
+}
+
+#comparisonBench.active {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1rem;
+}
+
+.comparison-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.16);
+}
+
+.benchmark-summary {
+  padding: 1rem;
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.benchmark-summary h3 {
+  margin: 0;
+}
+
+.stats-grid {
+  display: grid;
+  gap: 0.62rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stat {
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 0.7rem;
+}
+
+.stat-label {
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.stat-value {
+  margin-top: 0.26rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.benchmark-actions {
+  margin-top: 1.9rem;
+  display: grid;
+  gap: 0.86rem;
+}
+
+.benchmark-actions h2 {
+  margin: 0;
+  font-size: clamp(1.3rem, 3.2vw, 2rem);
+}
+
+.benchmark-controls {
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.82rem;
+  align-items: end;
+}
+
+.control-group {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.control-group label {
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.control-group select,
+.control-group input {
+  height: 42px;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 0 0.7rem;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.control-group select:focus,
+.control-group input:focus {
+  outline: none;
+  border-color: var(--border-cyan);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+}
+
+#runBenchmark {
+  height: 42px;
+  min-width: 168px;
+}
+
+.benchmark-result {
+  min-height: 3rem;
+}
+
+.benchmark-result-card {
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(13, 17, 23, 0.95), rgba(13, 17, 23, 0.78));
+  padding: 0.95rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.benchmark-result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.benchmark-result-title {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.benchmark-result-pill {
+  border-radius: 999px;
+  border: 1px solid var(--border-cyan);
+  color: var(--cyan);
+  background: rgba(34, 211, 238, 0.12);
+  padding: 0.22rem 0.56rem;
+  font-size: 0.67rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.benchmark-result-grid {
+  display: grid;
+  gap: 0.52rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.benchmark-result-item {
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.56rem;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.benchmark-result-item strong {
+  display: block;
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+}
+
+.benchmark-result-item span {
+  display: block;
+  margin-top: 0.18rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.benchmark-result-foot {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.benchmark-result.error .benchmark-result-card {
+  border-color: rgba(239, 68, 68, 0.45);
+  background: linear-gradient(160deg, rgba(30, 10, 14, 0.92), rgba(23, 8, 11, 0.86));
+}
+
+.benchmark-result.error .benchmark-result-pill {
+  border-color: rgba(239, 68, 68, 0.62);
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.benchmark-result-message {
+  margin: 0;
+  border: 1px dashed var(--border-soft);
+  border-radius: 12px;
+  padding: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.footer-content {
+  padding: 1.2rem 0;
+}
+
+.footer-content p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+html[data-theme="light"] .hero-section {
+  background:
+    radial-gradient(circle at 14% 0%, rgba(6, 182, 212, 0.2), transparent 34%),
+    radial-gradient(circle at 86% 12%, rgba(139, 92, 246, 0.16), transparent 36%);
+}
+
+html[data-theme="light"] .benchmark-tabs {
+  background: linear-gradient(180deg, rgba(233, 242, 255, 0.95), rgba(233, 242, 255, 0.82));
+}
+
+html[data-theme="light"] .benchmark-tabs button[aria-selected="true"],
+html[data-theme="light"] .benchmark-tabs button.is-active {
+  color: #042433;
+}
+
+html[data-theme="light"] .chart-container {
+  background:
+    linear-gradient(180deg, rgba(9, 20, 35, 0.03), rgba(9, 20, 35, 0.01)),
+    radial-gradient(circle at 10% -20%, rgba(6, 182, 212, 0.18), transparent 50%);
+}
+
+html[data-theme="light"] .benchmark-table thead th,
+html[data-theme="light"] .benchmark-table tbody td,
+html[data-theme="light"] .legend-item,
+html[data-theme="light"] .benchmark-result-foot,
+html[data-theme="light"] .footer-content p {
+  color: #1c3554;
+}
+
+html[data-theme="light"] .control-group select,
+html[data-theme="light"] .control-group input,
+html[data-theme="light"] .benchmark-result-item {
+  background: rgba(15, 23, 42, 0.03);
+}
+
+@media (max-width: 1100px) {
+  .benchmark-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #comparisonBench.active {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .benchmark-controls {
+    grid-template-columns: 1fr;
+  }
+
+  #runBenchmark {
+    width: 100%;
+  }
+
+  .benchmark-result-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .benchmark-tabs {
+    position: static;
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-legend,
+  .stats-grid,
+  .benchmark-result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-subtitle {
+    font-size: 0.9rem;
+  }
+}

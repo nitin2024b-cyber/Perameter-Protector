@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complexity Analysis | Parameter Protector</title>
+  <meta
+    name="description"
+    content="Interactive complexity analysis with Big-O curves, algorithm cards, Master Theorem, time-space tradeoff matrix, and recurrence unrolling."
+  />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/complexity.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="Parameter Protector home">
+        <svg class="brand-shield" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 4 5v6c0 5 3.2 9.5 8 11 4.8-1.5 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="m8.5 12 2.2 2.2L15.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-main">PARAMETER</span>
+          <span class="brand-accent">PROTECTOR</span>
+        </span>
+      </a>
+
+      <ul class="nav-center" role="menubar">
+        <li class="nav-group" role="none">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            Algorithms
+            <span class="chevron" aria-hidden="true">v</span>
+          </button>
+          <div class="mega-panel" role="menu">
+            <a href="graph-algorithms.html" role="menuitem">
+              <svg class="mini-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="2"/><circle cx="10" cy="4" r="2"/><circle cx="16" cy="10" r="2"/><circle cx="10" cy="16" r="2"/><path d="M6 10h8M10 6v8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+              Graph Algorithms
+            </a>
+            <a href="string-algorithms.html" role="menuitem">
+              <svg class="mini-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4c2 0 2 2 4 2s2-2 4-2M6 16c2 0 2-2 4-2s2 2 4 2M7 4v12M13 4v12" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+              String Algorithms
+            </a>
+            <a href="complexity.html" role="menuitem">Complexity Analysis</a>
+            <a href="algorithms.html" role="menuitem">All Algorithms A-Z</a>
+          </div>
+        </li>
+
+        <li class="nav-group" role="none">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            Visualize
+            <span class="chevron" aria-hidden="true">v</span>
+          </button>
+          <div class="mega-panel" role="menu">
+            <a href="visualizer.html" role="menuitem">Interactive Visualizer Lab</a>
+            <a href="playground.html" role="menuitem">Algorithm Playground</a>
+            <a href="visualizer.html#step-mode" role="menuitem">Step-by-Step Mode</a>
+          </div>
+        </li>
+
+        <li class="nav-group" role="none">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            Research
+            <span class="chevron" aria-hidden="true">v</span>
+          </button>
+          <div class="mega-panel" role="menu">
+            <a href="research.html" role="menuitem">Research Papers</a>
+            <a href="case-studies.html" role="menuitem">Case Studies</a>
+            <a href="benchmark.html" role="menuitem">Benchmark Results</a>
+          </div>
+        </li>
+
+        <li class="nav-group" role="none">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            Learn
+            <span class="chevron" aria-hidden="true">v</span>
+          </button>
+          <div class="mega-panel" role="menu">
+            <a href="docs.html" role="menuitem">Documentation</a>
+            <a href="quiz.html" role="menuitem">Algorithm Quiz</a>
+            <a href="complexity.html" role="menuitem">Complexity Guide</a>
+          </div>
+        </li>
+
+        <li class="nav-group" role="none">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            Project
+            <span class="chevron" aria-hidden="true">v</span>
+          </button>
+          <div class="mega-panel" role="menu">
+            <a href="about.html" role="menuitem">About the Project</a>
+            <a href="timeline.html" role="menuitem">Development Timeline</a>
+            <a href="team.html" role="menuitem">Team</a>
+            <a href="changelog.html" role="menuitem">Changelog</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="icon-btn" type="button" data-search-open aria-label="Open search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-4.2-4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark or light theme">
+          <span data-theme-icon aria-hidden="true">moon</span>
+        </button>
+
+        <button class="icon-btn bell-btn" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18H5l1.8-2.2V11a5.2 5.2 0 0 1 10.4 0v4.8L19 18h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 18a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="notify-dot" aria-hidden="true"></span>
+          <span class="sr-only">New feature badge</span>
+        </button>
+
+        <a class="btn btn-demo-border" href="demo.html">Launch Demo</a>
+
+        <button class="hamburger" type="button" data-mobile-toggle aria-expanded="false" aria-label="Open mobile navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="search-overlay" id="searchOverlay" hidden>
+    <button class="overlay-close" type="button" data-search-close aria-label="Close search">x</button>
+    <div class="search-shell">
+      <p class="search-kicker">Quick Search</p>
+      <h2>Find an algorithm, page, or demo</h2>
+      <label class="search-field">
+        <span class="sr-only">Search query</span>
+        <input type="search" placeholder="Try: complexity, master theorem, merge sort" />
+      </label>
+      <div class="search-links">
+        <a href="algorithms.html">All Algorithms</a>
+        <a href="benchmark.html">Benchmark Results</a>
+        <a href="visualizer.html">Visualizer Lab</a>
+        <a href="docs.html">Documentation</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="mobile-menu-inner container">
+      <div class="mobile-menu-head">
+        <strong>Navigation</strong>
+        <button type="button" data-mobile-close aria-label="Close mobile menu">x</button>
+      </div>
+
+      <div class="mobile-menu-grid">
+        <section class="mobile-group" style="--stagger: 0">
+          <h3>Algorithms</h3>
+          <a href="graph-algorithms.html">Graph Algorithms</a>
+          <a href="string-algorithms.html">String Algorithms</a>
+          <a href="complexity.html">Complexity Analysis</a>
+          <a href="algorithms.html">All Algorithms A-Z</a>
+        </section>
+        <section class="mobile-group" style="--stagger: 1">
+          <h3>Visualize</h3>
+          <a href="visualizer.html">Visualizer Lab</a>
+          <a href="playground.html">Algorithm Playground</a>
+          <a href="visualizer.html#step-mode">Step-by-Step Mode</a>
+        </section>
+        <section class="mobile-group" style="--stagger: 2">
+          <h3>Research</h3>
+          <a href="research.html">Research Papers</a>
+          <a href="case-studies.html">Case Studies</a>
+          <a href="benchmark.html">Benchmark Results</a>
+        </section>
+        <section class="mobile-group" style="--stagger: 3">
+          <h3>Learn</h3>
+          <a href="docs.html">Documentation</a>
+          <a href="quiz.html">Algorithm Quiz</a>
+          <a href="complexity.html">Complexity Guide</a>
+        </section>
+        <section class="mobile-group" style="--stagger: 4">
+          <h3>Project</h3>
+          <a href="about.html">About the Project</a>
+          <a href="timeline.html">Development Timeline</a>
+          <a href="team.html">Team</a>
+          <a href="changelog.html">Changelog</a>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <main class="complexity-page">
+    <section class="complexity-hero">
+      <div class="complexity-hero-grid" aria-hidden="true"></div>
+      <div class="complexity-hero-glow" aria-hidden="true"></div>
+      <div class="complexity-hero-scan" aria-hidden="true"></div>
+
+      <div class="container complexity-hero-inner">
+        <p class="complexity-hero-kicker">// PERFORMANCE INTELLIGENCE</p>
+        <h1>
+          <span>COMPLEXITY</span>
+          <span>ANALYSIS</span>
+        </h1>
+        <p class="complexity-hero-subtitle">
+          Decode growth rates, compare algorithms, solve recurrences, and reason about time-space tradeoffs through interactive visual models.
+        </p>
+
+        <div class="complexity-hero-meta">
+          <span class="chip">7 Big-O Curves</span>
+          <span class="chip">Master Theorem Solver</span>
+          <span class="chip">Tradeoff Matrix</span>
+          <span class="chip">Recurrence Trees</span>
+        </div>
+
+        <div class="complexity-hero-actions">
+          <a class="btn btn-primary btn-ripple" href="#big-o-explainer">Open Big-O Explainer</a>
+          <a class="btn btn-ghost btn-ripple" href="#master-theorem">Jump to Master Theorem</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section complexity-section" id="big-o-explainer">
+      <div class="container">
+        <p class="section-label">// SECTION 1</p>
+        <h2 class="section-title">Big-O Visual Explainer</h2>
+        <p class="section-copy">
+          Compare seven complexity classes on one chart. Move <code>n</code>, hover any curve, and inspect exact values.
+        </p>
+
+        <article class="glass-card big-o-panel">
+          <div class="big-o-controls">
+            <label for="nSlider">n = <output id="nValue" for="nSlider">256</output></label>
+            <input id="nSlider" type="range" min="1" max="1000" step="1" value="256" />
+            <p id="selectedValuesSummary" class="selected-values-summary"></p>
+          </div>
+
+          <div class="growth-chart-wrap">
+            <canvas id="growthChart" width="1200" height="560" aria-label="Interactive growth curve chart"></canvas>
+            <div id="growthTooltip" class="chart-tooltip" hidden></div>
+          </div>
+        </article>
+
+        <div id="complexityDescriptionGrid" class="complexity-description-grid"></div>
+      </div>
+    </section>
+
+    <section class="section complexity-section complexity-alt" id="algorithm-cards-section">
+      <div class="container">
+        <p class="section-label">// SECTION 2</p>
+        <h2 class="section-title">Algorithm Complexity Cards</h2>
+        <p class="section-copy">
+          Best, average, worst, and space complexity with compact growth-shape sparklines.
+        </p>
+        <div id="algorithmCards" class="algorithm-card-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section complexity-section" id="master-theorem">
+      <div class="container">
+        <p class="section-label">// SECTION 3</p>
+        <h2 class="section-title">Master Theorem Explainer</h2>
+        <p class="section-copy">
+          Analyze divide-and-conquer recurrences of the form <code>T(n) = aT(n/b) + f(n)</code>.
+        </p>
+
+        <div class="master-layout">
+          <article class="glass-card master-form-card">
+            <p class="master-kicker">Recurrence Template</p>
+            <h3 class="master-formula">T(n) = aT(n/b) + f(n)</h3>
+
+            <form id="masterForm" class="master-form">
+              <label for="masterA">
+                a
+                <input id="masterA" name="a" type="number" min="1" step="1" value="2" required />
+              </label>
+              <label for="masterB">
+                b
+                <input id="masterB" name="b" type="number" min="2" step="1" value="2" required />
+              </label>
+              <label for="masterFn">
+                f(n)
+                <select id="masterFn" name="f">
+                  <option value="1">Theta(1)</option>
+                  <option value="logn">Theta(log n)</option>
+                  <option value="n" selected>Theta(n)</option>
+                  <option value="nlogn">Theta(n log n)</option>
+                  <option value="n2">Theta(n^2)</option>
+                  <option value="n3">Theta(n^3)</option>
+                </select>
+              </label>
+              <button class="btn btn-mini" type="submit">Solve Recurrence</button>
+            </form>
+
+            <div id="masterOutput" class="master-output" role="status" aria-live="polite"></div>
+          </article>
+
+          <div class="master-cases">
+            <article class="glass-card master-case">
+              <h3>Case 1</h3>
+              <p>If <code>f(n)</code> grows slower than <code>n^(log_b a)</code>, recursion dominates.</p>
+              <div class="case-visual case-1">
+                <span class="visual-rec"></span>
+                <span class="visual-fn"></span>
+              </div>
+              <p class="case-result">Result: Theta(n^(log_b a))</p>
+            </article>
+
+            <article class="glass-card master-case">
+              <h3>Case 2</h3>
+              <p>If <code>f(n)</code> matches <code>n^(log_b a)</code>, add one log factor.</p>
+              <div class="case-visual case-2">
+                <span class="visual-rec"></span>
+                <span class="visual-fn"></span>
+              </div>
+              <p class="case-result">Result: Theta(n^(log_b a) log n)</p>
+            </article>
+
+            <article class="glass-card master-case">
+              <h3>Case 3</h3>
+              <p>If <code>f(n)</code> grows faster than <code>n^(log_b a)</code>, leaf work dominates.</p>
+              <div class="case-visual case-3">
+                <span class="visual-rec"></span>
+                <span class="visual-fn"></span>
+              </div>
+              <p class="case-result">Result: Theta(f(n))</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section complexity-section complexity-alt" id="tradeoff-matrix">
+      <div class="container">
+        <p class="section-label">// SECTION 4</p>
+        <h2 class="section-title">Space vs Time Tradeoff Matrix</h2>
+        <p class="section-copy">
+          X-axis is time complexity rank on a log-style scale, Y-axis is space complexity rank.
+        </p>
+
+        <article class="glass-card tradeoff-panel">
+          <div class="tradeoff-plot-wrap">
+            <svg id="tradeoffPlot" viewBox="0 0 980 560" role="img" aria-label="Time vs space scatter matrix"></svg>
+            <div id="scatterTooltip" class="scatter-tooltip" hidden></div>
+          </div>
+          <div class="quadrant-strip">
+            <span>Fast + Lean</span>
+            <span>Fast + Heavy</span>
+            <span>Slow + Lean</span>
+            <span>Slow + Heavy</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section complexity-section" id="recurrence-relations">
+      <div class="container">
+        <p class="section-label">// SECTION 5</p>
+        <h2 class="section-title">Recurrence Relations</h2>
+        <p class="section-copy">
+          Each card shows the recurrence, an unrolling tree, and the high-level solution path.
+        </p>
+        <div id="recurrenceGrid" class="recurrence-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main container">
+      <section>
+        <a class="brand footer-brand" href="index.html">
+          <svg class="brand-shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.2 9.5 8 11 4.8-1.5 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span class="brand-wordmark"><span class="brand-main">PARAMETER</span><span class="brand-accent">PROTECTOR</span></span>
+        </a>
+        <p>Algorithm defense framework for graph and string intelligence.</p>
+        <div class="social-links">
+          <a href="#" aria-label="GitHub">GitHub</a>
+          <a href="#" aria-label="LinkedIn">LinkedIn</a>
+          <a href="#" aria-label="Instagram">Instagram</a>
+        </div>
+      </section>
+
+      <section>
+        <h3>Pages</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="algorithms.html">Algorithms</a>
+        <a href="visualizer.html">Visualizer</a>
+        <a href="demo.html">Demo</a>
+      </section>
+
+      <section>
+        <h3>Algorithms</h3>
+        <a href="graph-algorithms.html">Graph Algorithms</a>
+        <a href="string-algorithms.html">String Algorithms</a>
+        <a href="complexity.html">Complexity</a>
+        <a href="benchmark.html">Benchmark</a>
+      </section>
+
+      <section>
+        <h3>Resources</h3>
+        <a href="docs.html">Documentation</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="research.html">Research</a>
+        <a href="case-studies.html">Case Studies</a>
+      </section>
+
+      <section>
+        <h3>Project Info</h3>
+        <a href="timeline.html">Timeline</a>
+        <a href="team.html">Team</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="contact.html">Contact</a>
+      </section>
+    </div>
+
+    <div class="footer-bottom container">
+      <p>&copy; 2025 Parameter Protector - DAA Course Project</p>
+      <p>Built with Graph Theory + String Matching</p>
+      <p>Made with &hearts; by Team</p>
+    </div>
+  </footer>
+
+  <script src="js/core/main.js"></script>
+  <script src="js/complexity.js"></script>
+</body>
+</html>

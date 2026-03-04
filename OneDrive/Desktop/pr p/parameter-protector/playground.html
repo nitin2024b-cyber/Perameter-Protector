@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algorithm Playground | Parameter Protector</title>
+  <meta
+    name="description"
+    content="Live algorithm playground with code editing, visualization, and quick references."
+  />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/playground.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css" />
+</head>
+<body class="playground-page">
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="Parameter Protector home">
+        <svg class="brand-shield" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 4 5v6c0 5 3.2 9.5 8 11 4.8-1.5 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+          <path d="m8.5 12 2.2 2.2L15.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-main">PARAMETER</span>
+          <span class="brand-accent">PROTECTOR</span>
+        </span>
+      </a>
+
+      <ul class="nav-center">
+        <li><a class="nav-trigger" href="algorithms.html">Algorithms</a></li>
+        <li><a class="nav-trigger" href="visualizer.html">Visualizer</a></li>
+        <li><a class="nav-trigger" href="playground.html">Playground</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark or light theme">
+          <span data-theme-icon aria-hidden="true">&#9789;</span>
+        </button>
+        <a class="btn btn-demo-border" href="visualizer.html">Visualizer Lab</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="play-main">
+    <section class="play-hero">
+      <div class="play-hero-grid" aria-hidden="true"></div>
+      <div class="play-hero-glow" aria-hidden="true"></div>
+      <div class="container play-hero-content">
+        <p class="section-label">// LIVE SANDBOX</p>
+        <h1>ALGORITHM PLAYGROUND</h1>
+        <p>No limits. Full control. Experiment freely.</p>
+      </div>
+    </section>
+
+    <section class="play-shell" aria-label="IDE playground layout">
+      <aside class="play-left">
+        <div class="left-top">
+          <label for="algorithmSelect">Algorithm</label>
+          <select id="algorithmSelect" aria-label="Select algorithm"></select>
+          <div class="left-actions">
+            <button class="btn btn-primary" type="button" id="runBtn">RUN</button>
+            <button class="btn btn-mini" type="button" id="resetBtn">Reset Code</button>
+            <button class="btn btn-mini" type="button" id="shareBtn">Share URL</button>
+          </div>
+        </div>
+
+        <div class="editor-wrap">
+          <textarea id="codeEditorArea" spellcheck="false"></textarea>
+        </div>
+
+        <div class="console-wrap">
+          <div class="console-head">
+            <strong>Output Console</strong>
+            <button type="button" id="clearConsoleBtn">Clear</button>
+          </div>
+          <pre id="consoleOutput" aria-live="polite"></pre>
+        </div>
+      </aside>
+
+      <section class="play-center">
+        <div class="center-head">
+          <strong id="vizTitle">Visualization Canvas</strong>
+          <span id="vizMeta">Idle</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="playCanvas" aria-label="Algorithm visualization canvas"></canvas>
+        </div>
+      </section>
+
+      <aside class="play-right">
+        <article class="ref-card glass-card">
+          <p class="ref-label">Current Algorithm</p>
+          <h2 id="refName">-</h2>
+          <p id="refSummary"></p>
+        </article>
+
+        <article class="ref-card glass-card">
+          <p class="ref-label">Complexity Reminder</p>
+          <p id="refComplexity">-</p>
+        </article>
+
+        <article class="ref-card glass-card">
+          <p class="ref-label">Common Mistakes</p>
+          <ul id="refMistakes"></ul>
+        </article>
+      </aside>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+  <script src="js/core/main.js"></script>
+  <script src="js/playground.js"></script>
+</body>
+</html>

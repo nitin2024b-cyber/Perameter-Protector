@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graph Algorithms | Parameter Protector</title>
+  <meta
+    name="description"
+    content="Deep-dive reference for BFS, DFS, Dijkstra, Bellman-Ford, Floyd-Warshall, Prim, Kruskal, and Topological Sort."
+  />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/graph-algorithms.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="Parameter Protector home">
+        <svg class="brand-shield" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 4 5v6c0 5 3.2 9.5 8 11 4.8-1.5 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="m8.5 12 2.2 2.2L15.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-main">PARAMETER</span>
+          <span class="brand-accent">PROTECTOR</span>
+        </span>
+      </a>
+
+      <ul class="nav-center" role="menubar">
+        <li class="nav-group" role="none">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            Algorithms
+            <span class="chevron" aria-hidden="true">v</span>
+          </button>
+          <div class="mega-panel" role="menu">
+            <a href="graph-algorithms.html" role="menuitem">
+              <svg class="mini-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="2"/><circle cx="10" cy="4" r="2"/><circle cx="16" cy="10" r="2"/><circle cx="10" cy="16" r="2"/><path d="M6 10h8M10 6v8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+              Graph Algorithms
+            </a>
+            <a href="string-algorithms.html" role="menuitem">
+              <svg class="mini-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4c2 0 2 2 4 2s2-2 4-2M6 16c2 0 2-2 4-2s2 2 4 2M7 4v12M13 4v12" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+              String Algorithms
+            </a>
+            <a href="complexity.html" role="menuitem">Complexity Analysis</a>
+            <a href="algorithms.html" role="menuitem">All Algorithms A-Z</a>
+          </div>
+        </li>
+
+        <li class="nav-group" role="none">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            Visualize
+            <span class="chevron" aria-hidden="true">v</span>
+          </button>
+          <div class="mega-panel" role="menu">
+            <a href="visualizer.html" role="menuitem">Interactive Visualizer Lab</a>
+            <a href="playground.html" role="menuitem">Algorithm Playground</a>
+            <a href="visualizer.html#step-mode" role="menuitem">Step-by-Step Mode</a>
+          </div>
+        </li>
+
+        <li class="nav-group" role="none">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            Research
+            <span class="chevron" aria-hidden="true">v</span>
+          </button>
+          <div class="mega-panel" role="menu">
+            <a href="research.html" role="menuitem">Research Papers</a>
+            <a href="case-studies.html" role="menuitem">Case Studies</a>
+            <a href="benchmark.html" role="menuitem">Benchmark Results</a>
+          </div>
+        </li>
+
+        <li class="nav-group" role="none">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            Learn
+            <span class="chevron" aria-hidden="true">v</span>
+          </button>
+          <div class="mega-panel" role="menu">
+            <a href="docs.html" role="menuitem">Documentation</a>
+            <a href="quiz.html" role="menuitem">Algorithm Quiz</a>
+            <a href="complexity.html" role="menuitem">Complexity Guide</a>
+          </div>
+        </li>
+
+        <li class="nav-group" role="none">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            Project
+            <span class="chevron" aria-hidden="true">v</span>
+          </button>
+          <div class="mega-panel" role="menu">
+            <a href="about.html" role="menuitem">About the Project</a>
+            <a href="timeline.html" role="menuitem">Development Timeline</a>
+            <a href="team.html" role="menuitem">Team</a>
+            <a href="changelog.html" role="menuitem">Changelog</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="icon-btn" type="button" data-search-open aria-label="Open search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-4.2-4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark or light theme">
+          <span data-theme-icon aria-hidden="true">moon</span>
+        </button>
+
+        <button class="icon-btn bell-btn" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18H5l1.8-2.2V11a5.2 5.2 0 0 1 10.4 0v4.8L19 18h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 18a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="notify-dot" aria-hidden="true"></span>
+          <span class="sr-only">New feature badge</span>
+        </button>
+
+        <a class="btn btn-demo-border" href="demo.html">Launch Demo</a>
+
+        <button class="hamburger" type="button" data-mobile-toggle aria-expanded="false" aria-label="Open mobile navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="search-overlay" id="searchOverlay" hidden>
+    <button class="overlay-close" type="button" data-search-close aria-label="Close search">x</button>
+    <div class="search-shell">
+      <p class="search-kicker">Quick Search</p>
+      <h2>Find an algorithm, page, or demo</h2>
+      <label class="search-field">
+        <span class="sr-only">Search query</span>
+        <input type="search" placeholder="Try: dijkstra, mst, topological sort" />
+      </label>
+      <div class="search-links">
+        <a href="algorithms.html">All Algorithms</a>
+        <a href="benchmark.html">Benchmark Results</a>
+        <a href="visualizer.html">Visualizer Lab</a>
+        <a href="docs.html">Documentation</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="mobile-menu-inner container">
+      <div class="mobile-menu-head">
+        <strong>Navigation</strong>
+        <button type="button" data-mobile-close aria-label="Close mobile menu">x</button>
+      </div>
+
+      <div class="mobile-menu-grid">
+        <section class="mobile-group" style="--stagger: 0">
+          <h3>Algorithms</h3>
+          <a href="graph-algorithms.html">Graph Algorithms</a>
+          <a href="string-algorithms.html">String Algorithms</a>
+          <a href="complexity.html">Complexity Analysis</a>
+          <a href="algorithms.html">All Algorithms A-Z</a>
+        </section>
+        <section class="mobile-group" style="--stagger: 1">
+          <h3>Visualize</h3>
+          <a href="visualizer.html">Visualizer Lab</a>
+          <a href="playground.html">Algorithm Playground</a>
+          <a href="visualizer.html#step-mode">Step-by-Step Mode</a>
+        </section>
+        <section class="mobile-group" style="--stagger: 2">
+          <h3>Research</h3>
+          <a href="research.html">Research Papers</a>
+          <a href="case-studies.html">Case Studies</a>
+          <a href="benchmark.html">Benchmark Results</a>
+        </section>
+        <section class="mobile-group" style="--stagger: 3">
+          <h3>Learn</h3>
+          <a href="docs.html">Documentation</a>
+          <a href="quiz.html">Algorithm Quiz</a>
+          <a href="complexity.html">Complexity Guide</a>
+        </section>
+        <section class="mobile-group" style="--stagger: 4">
+          <h3>Project</h3>
+          <a href="about.html">About the Project</a>
+          <a href="timeline.html">Development Timeline</a>
+          <a href="team.html">Team</a>
+          <a href="changelog.html">Changelog</a>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="graph-hero">
+      <canvas id="graphHeroParticles" aria-hidden="true"></canvas>
+      <div class="graph-hero-vignette" aria-hidden="true"></div>
+
+      <div class="container graph-hero-inner">
+        <p class="graph-hero-kicker">// GRAPH REFERENCE MODULE</p>
+        <h1>GRAPH ALGORITHMS</h1>
+        <p class="graph-hero-subtitle">Traversal, Pathfinding &amp; Minimum Spanning Trees</p>
+
+        <div class="quick-jump-row" aria-label="Jump to algorithm">
+          <a href="#bfs">BFS</a>
+          <a href="#dfs">DFS</a>
+          <a href="#dijkstra">Dijkstra</a>
+          <a href="#bellman-ford">Bellman-Ford</a>
+          <a href="#floyd-warshall">Floyd-Warshall</a>
+          <a href="#prim">Prim</a>
+          <a href="#kruskal">Kruskal</a>
+          <a href="#topo-sort">Topo Sort</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section graph-intro">
+      <div class="container">
+        <p class="section-label">// DEEP DIVE</p>
+        <h2 class="section-title">Graph Algorithm Breakdowns</h2>
+        <p class="graph-intro-copy">
+          Each section combines concept notes, parameter-protection context, a live mini visualizer,
+          pseudocode, JavaScript implementation, and sample trace data for fast revision.
+        </p>
+      </div>
+    </section>
+
+    <section class="section graph-deep-dive">
+      <div class="container" id="algoDeepDiveRoot"></div>
+    </section>
+
+    <section class="section graph-compare">
+      <div class="container">
+        <p class="section-label">// COMPARISON</p>
+        <h2 class="section-title">All 8 Graph Algorithms Side by Side</h2>
+        <div class="compare-wrap glass-card">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Algorithm</th>
+                <th>Type</th>
+                <th>Time</th>
+                <th>Space</th>
+                <th>Handles Negative?</th>
+                <th>Finds Path?</th>
+                <th>MST?</th>
+              </tr>
+            </thead>
+            <tbody id="compareTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main container">
+      <section>
+        <a class="brand footer-brand" href="index.html">
+          <svg class="brand-shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.2 9.5 8 11 4.8-1.5 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span class="brand-wordmark"><span class="brand-main">PARAMETER</span><span class="brand-accent">PROTECTOR</span></span>
+        </a>
+        <p>Algorithm defense framework for graph and string intelligence.</p>
+        <div class="social-links">
+          <a href="#" aria-label="GitHub">GitHub</a>
+          <a href="#" aria-label="LinkedIn">LinkedIn</a>
+          <a href="#" aria-label="Instagram">Instagram</a>
+        </div>
+      </section>
+
+      <section>
+        <h3>Pages</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="algorithms.html">Algorithms</a>
+        <a href="visualizer.html">Visualizer</a>
+        <a href="demo.html">Demo</a>
+      </section>
+
+      <section>
+        <h3>Algorithms</h3>
+        <a href="graph-algorithms.html">Graph Algorithms</a>
+        <a href="string-algorithms.html">String Algorithms</a>
+        <a href="complexity.html">Complexity</a>
+        <a href="benchmark.html">Benchmark</a>
+      </section>
+
+      <section>
+        <h3>Resources</h3>
+        <a href="docs.html">Documentation</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="research.html">Research</a>
+        <a href="case-studies.html">Case Studies</a>
+      </section>
+
+      <section>
+        <h3>Project Info</h3>
+        <a href="timeline.html">Timeline</a>
+        <a href="team.html">Team</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="contact.html">Contact</a>
+      </section>
+    </div>
+
+    <div class="footer-bottom container">
+      <p>&copy; 2025 Parameter Protector - DAA Course Project</p>
+      <p>Built with Graph Theory + String Matching</p>
+      <p>Made with &hearts; by Team</p>
+    </div>
+  </footer>
+
+  <script src="js/core/main.js"></script>
+  <script src="js/graph-algorithms.js"></script>
+</body>
+</html>
